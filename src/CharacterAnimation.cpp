@@ -8,7 +8,7 @@ window(window),
 player(player)
 {
     setIdle(loadInitialIdleFrame());
-    Animation animation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Double_Punch.bin", idleFrame);
+    Animation animation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Single_Punch.bin", idleFrame);
     animationMap[DOUBLE_PUNCH] = animation;
      std::cout << "Idle nodes: "
           << idleFrame.nodes.size()
@@ -49,10 +49,6 @@ void CharacterAnimation::updateFrame(){
     }
 }
 void CharacterAnimation::handleIDLE(){
-    // renderer.renderIdleFrame(
-    //     skeleton,
-    //     idleFrame
-    // );
     renderer.renderFrame(
         animationMap[DOUBLE_PUNCH].frames[0],
         skeleton,
@@ -60,15 +56,18 @@ void CharacterAnimation::handleIDLE(){
     );
 }
 void CharacterAnimation::handleACTIVE(){
+    if(!player->isPlaying()){
+        return;
+    }
     player->update(1.0f / 60.0f);
     const AnimationFrame* currentFrame =
         player->getCurrentFrame();
-        if (currentFrame)
-        {
-            renderer.renderFrame(
-                *currentFrame,
-                skeleton,
-                idleFrame
-            );
-        }
+        // if (currentFrame)
+        // {
+        //     renderer.renderFrame(
+        //         *currentFrame,
+        //         skeleton,
+        //         idleFrame
+        //     );
+        // }
 }

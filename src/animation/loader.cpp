@@ -66,16 +66,30 @@ AnimationFrame loadInitialIdleFrame()
 
     return animationFrame;
 }
-AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const AnimationFrame& deltaFrame){
+AnimationFrame createAbsoluteFrame(
+    const AnimationFrame& idleFrame,
+    const AnimationFrame& deltaFrame
+) {
+    if (idleFrame.nodes.size() != deltaFrame.nodes.size()) {
+        throw std::runtime_error(
+            "Idle and delta frames have different node counts"
+        );
+    }
+
     AnimationFrame absFrame;
     absFrame.nodes.reserve(idleFrame.nodes.size());
-    for(int i = 0; i < idleFrame.nodes.size(); i++){
-        NodePosition position;
-        position.x = idleFrame.nodes[i].x + deltaFrame.nodes[i].x;
-        position.y = idleFrame.nodes[i].y + deltaFrame.nodes[i].y;
-        position.z = idleFrame.nodes[i].z + deltaFrame.nodes[i].z;
-        absFrame.nodes.push_back(position);
+
+    for (std::size_t i = 0; i < idleFrame.nodes.size(); ++i) {
+        const auto& idle = idleFrame.nodes[i];
+        const auto& delta = deltaFrame.nodes[i];
+
+        absFrame.nodes.push_back({
+            idle.x + delta.x,
+            idle.y + delta.y,
+            idle.z + delta.z
+        });
     }
+
     return absFrame;
 }
 Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame)

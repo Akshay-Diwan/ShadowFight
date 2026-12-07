@@ -52,6 +52,7 @@ void PlayerState::trial_thread(std::stop_token stopToken){
             if(!player->isPlaying()){
                 currentState.store(IDLE);
                 AnimationFrame newIdle = createAbsoluteFrame(characterAnimator->getIdle(), *player->getCurrentFrame());
+                std::cout << "setIdle called!!!" << std::endl;
                 characterAnimator->setIdle(newIdle);
             }
         }

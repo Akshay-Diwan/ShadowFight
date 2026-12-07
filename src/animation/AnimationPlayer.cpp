@@ -7,7 +7,7 @@ AnimationPlayer::AnimationPlayer()
     : animation(nullptr),
       currentFrame(0),
       frameTimer(0.0f),
-      frameDuration(1.0f / 30.0f),
+      frameDuration(1.0f / 60.0f),
       playing(false)
 {
 }
@@ -39,7 +39,7 @@ void AnimationPlayer::stop()
 {
     playing = false;
 
-    currentFrame = 0;
+    // currentFrame = 0;
     frameTimer = 0.0f;
 }
 bool AnimationPlayer::isPlaying(){

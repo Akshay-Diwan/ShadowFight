@@ -78,10 +78,10 @@ void Capsule::createMesh(
     int hemisphereRings
 )
 {
+    mesh.vertices.clear();
+    mesh.indices.clear();
     if (radialSegments < 3 || hemisphereRings < 1)
         return;
-    idleP1 = p1;
-    idleP2 = p2;
     const float hemisphereRadius = radius1;
     const float cylinderRadius = radius1;
 

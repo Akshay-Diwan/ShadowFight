@@ -29,8 +29,6 @@ struct CapsuleMesh
 class Capsule
 {
 public:
-    glm::vec3 idleP1;
-    glm::vec3 idleP2;
     float radius1;
     float radius2;
 
