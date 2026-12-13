@@ -46,11 +46,18 @@ bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skele
     float width = 800.0f;
     float height = 600.0f;
 
-    glm::mat4 projection = glm::perspective(
-            glm::radians(45.0f),
-            width / height,
-            0.1f,
-            2000.0f
+    // glm::mat4 projection = glm::ortho(
+    //     -76.9144, 1063.247
+    //     -43.4902, 235.561
+    //     -57.4764, 67.3102
+    // );
+    glm::mat4 projection = glm::ortho(
+        -width / 2.0f,
+         width / 2.0f,
+        -height / 2.0f,
+         height / 2.0f,
+        0.1f,
+        2000.0f
     );
     glm::mat4 model = glm::mat4(1.0f);
 
@@ -79,19 +86,6 @@ void Renderer::initialRender(
         std::cout << "Mesh created!" << std::endl;
         capsule.initializeBuffers();
     }
-}
-void Renderer::renderIdleFrame(
-    const Skeleton& skeleton,
-    const AnimationFrame& idleFrame
-){
-    AnimationFrame zeroFrame;
-    zeroFrame.nodes.reserve(idleFrame.nodes.size());
-    for(int i = 0; i < idleFrame.nodes.size(); i++){
-        NodePosition temp;
-        temp.x = 0; temp.y = 0; temp.z = 0;
-        zeroFrame.nodes.push_back(temp);
-    }
-    renderFrame(zeroFrame, skeleton, idleFrame);
 }
 void Renderer::renderFrame(
     const AnimationFrame& frame,

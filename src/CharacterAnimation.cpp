@@ -8,7 +8,7 @@ window(window),
 player(player)
 {
     setIdle(loadInitialIdleFrame());
-    Animation animation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Double_Punch.bin", idleFrame);
+    Animation animation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", idleFrame);
     animationMap[DOUBLE_PUNCH] = animation;
      std::cout << "Idle nodes: "
           << idleFrame.nodes.size()
@@ -21,38 +21,48 @@ player(player)
     }
 };
 void CharacterAnimation::setIdle(const AnimationFrame& frame){
-    state = IDLE;
-    idleFrame = frame;
+        state = IDLE;
+        idleFrame = frame;
 }
 AnimationFrame CharacterAnimation::getIdle(){
     return idleFrame;
 }
-void CharacterAnimation::setAnimation(CharacterState state){
-    this->state = state;
-    auto it = animationMap.find(state);
-    if(it == animationMap.end()){
-        std::cerr << "Animation not found in map";
+void CharacterAnimation::setAnimation(CharacterState newState)
+{
+    auto it = animationMap.find(newState);
+
+    if (it == animationMap.end()) {
+        std::cerr << "Animation not found in map\n";
         return;
     }
-    const Animation& animation = it->second;
-    player->setAnimation(&animation);
-    player->play();
+    {
+        std::lock_guard<std::mutex> lock(stateMutex);
+        state = newState;
+        player->setAnimation(&it->second);
+        player->play();
+    }
+
+
 }
 
-void CharacterAnimation::updateFrame(){
-    // handleIDLE();
-    if(state == IDLE){
-        handleIDLE();
+void CharacterAnimation::updateFrame()
+{
+    CharacterState currentState;
+    {
+        std::lock_guard<std::mutex> lock(stateMutex);
+        currentState = state;
+        if (currentState == IDLE) {
+            handleIDLE();
+        }
+        else {
+            handleACTIVE();
+        }
     }
-    else {
-        handleACTIVE();
-    }
+
+
 }
+
 void CharacterAnimation::handleIDLE(){
-    // renderer.renderIdleFrame(
-    //     skeleton,
-    //     idleFrame
-    // );
     renderer.renderFrame(
         animationMap[DOUBLE_PUNCH].frames[0],
         skeleton,

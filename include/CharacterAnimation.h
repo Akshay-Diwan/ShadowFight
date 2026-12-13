@@ -8,24 +8,32 @@
 #include "renderer/Skeletion.h"
 #include "renderer/Renderer.h"
 #include "GLFW/glfw3.h"
+#include <mutex>
+#include <map>
 
+class CharacterAnimation {
+public:
+    CharacterAnimation(GLFWwindow* window, AnimationPlayer* player);
 
-class CharacterAnimation{
-    public:
-        CharacterAnimation(GLFWwindow* window, AnimationPlayer* player);
-        void updateFrame();
-        void setIdle(const AnimationFrame& frame);
-        void setAnimation(CharacterState state);
-        AnimationFrame getIdle();
-        private:
-        void handleIDLE();
-        void handleACTIVE();
-        
-        GLFWwindow* window;
-        std::map<CharacterState, Animation> animationMap;
-        AnimationPlayer* player;
-        AnimationFrame idleFrame;
-        Skeleton skeleton;
-        Renderer renderer;
-        CharacterState state;
+    void updateFrame();
+    void setIdle(const AnimationFrame& frame);
+    void setAnimation(CharacterState state);
+    AnimationFrame getIdle();
+
+private:
+    void handleIDLE();
+    void handleACTIVE();
+
+    GLFWwindow* window;
+
+    std::map<CharacterState, Animation> animationMap;
+    AnimationPlayer* player;
+
+    AnimationFrame idleFrame;
+    Skeleton skeleton;
+    Renderer renderer;
+
+    CharacterState state = IDLE;
+
+    std::mutex stateMutex;
 };

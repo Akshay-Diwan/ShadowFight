@@ -65,21 +65,17 @@ int main()
     AnimationPlayer player;
     CharacterAnimation playerAnimation(window, &player);
     PlayerState playerState(window, &player, &playerAnimation);
-    std::jthread t1([&playerState](std::stop_token st) {
-    playerState.trial_thread(st);
-    });
 
     while (!glfwWindowShouldClose(window))
     {
+        playerState.trial_thread();
         bgRenderer.render("C:/Users/AKSHAY/Desktop/ShadowFight/assets/background.png");
         playerAnimation.updateFrame();
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
     std::cout << "Main loop ended\n";
-    t1.request_stop();
     glfwDestroyWindow(window);
-
     glfwTerminate();
 
     return 0;

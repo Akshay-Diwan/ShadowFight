@@ -20,15 +20,6 @@ window(window)
 CharacterState PlayerState::getState(){
     return currentState.load();
 }
-bool PlayerState::isStateChanged(){
-    CharacterState state = currentState.load();
-    if(currentState != IDLE){
-        return !player->isPlaying();
-    }
-    else {
-        return isKeyPress();
-    }
-}
 
 bool PlayerState::isKeyPress(){
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
@@ -45,8 +36,7 @@ bool PlayerState::isKeyPress(){
     else return false;
 }
 
-void PlayerState::trial_thread(std::stop_token stopToken){
-    while (!glfwWindowShouldClose(window) && !stopToken.stop_requested()){
+void PlayerState::trial_thread(){
         CharacterState state = currentState.load();
         if(state != IDLE){
             if(!player->isPlaying()){
@@ -58,6 +48,4 @@ void PlayerState::trial_thread(std::stop_token stopToken){
         else {
             isKeyPress();
         }
-    }
-      std::cout << "PlayerState thread ended\n";
 }

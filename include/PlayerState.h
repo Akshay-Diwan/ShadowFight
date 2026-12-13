@@ -12,8 +12,7 @@ class PlayerState{
     public:
     PlayerState(GLFWwindow* window, AnimationPlayer* player, CharacterAnimation* characterAnimator);
     CharacterState getState();
-    bool isStateChanged();
-    void  trial_thread(std::stop_token stopToken);
+    void  trial_thread();
     private:
     AnimationPlayer* player;
     CharacterAnimation* characterAnimator;
