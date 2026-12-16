@@ -13,7 +13,16 @@ window(window)
 {
     this->player = player;
     this->characterAnimator = characterAnimator;
+    this->characterAnimator->bindState(&currentState);
 };
+
+const CharacterState& PlayerState::getState() const {
+    return currentState;
+}
+
+CharacterAnimation* PlayerState::getAnimator() const {
+    return characterAnimator;
+}
 
 bool PlayerState::isKeyPress(){
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)

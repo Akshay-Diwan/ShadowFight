@@ -8,7 +8,6 @@
 #include "renderer/Skeletion.h"
 #include "renderer/Renderer.h"
 #include "GLFW/glfw3.h"
-#include <mutex>
 #include <map>
 
 class CharacterAnimation {
@@ -19,6 +18,7 @@ public:
     void setIdle(const AnimationFrame& frame);
     void setAnimation(CharacterState state);
     AnimationFrame getIdle();
+    void bindState(CharacterState* sharedState);
 
 private:
     void handleIDLE();
@@ -33,7 +33,5 @@ private:
     Skeleton skeleton;
     Renderer renderer;
 
-    CharacterState state = IDLE;
-
-    std::mutex stateMutex;
+    CharacterState* state = nullptr;
 };

@@ -20,8 +20,15 @@ player(player)
         std::cerr << "Renderer initialization failed\n";
     }
 };
+
+void CharacterAnimation::bindState(CharacterState* sharedState)
+{
+    state = sharedState;
+}
 void CharacterAnimation::setIdle(const AnimationFrame& frame){
-        state = IDLE;
+        if (state) {
+            *state = IDLE;
+        }
         idleFrame = frame;
 }
 AnimationFrame CharacterAnimation::getIdle(){
@@ -35,31 +42,22 @@ void CharacterAnimation::setAnimation(CharacterState newState)
         std::cerr << "Animation not found in map\n";
         return;
     }
-    {
-        std::lock_guard<std::mutex> lock(stateMutex);
-        state = newState;
-        player->setAnimation(&it->second);
-        player->play();
+    if (state) {
+        *state = newState;
     }
-
-
+    player->setAnimation(&it->second);
+    player->play();
 }
 
 void CharacterAnimation::updateFrame()
 {
-    CharacterState currentState;
-    {
-        std::lock_guard<std::mutex> lock(stateMutex);
-        currentState = state;
-        if (currentState == IDLE) {
-            handleIDLE();
-        }
-        else {
-            handleACTIVE();
-        }
+    CharacterState currentState = state ? *state : IDLE;
+    if (currentState == IDLE) {
+        handleIDLE();
     }
-
-
+    else {
+        handleACTIVE();
+    }
 }
 
 void CharacterAnimation::handleIDLE(){
