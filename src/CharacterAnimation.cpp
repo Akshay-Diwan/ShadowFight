@@ -9,11 +9,11 @@ window(window),
 player(player)
 {
     idleFrame = loadInitialIdleFrame();
-    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/heavy_punch.bin", idleFrame);
+    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", idleFrame);
     animationMap[AnimationState::KICK] = kickAnimation;
     Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", idleFrame);
     animationMap[AnimationState::DOUGH] = doughAnimation;
-    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/step_back.bin", idleFrame);
+    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", idleFrame);
     animationMap[AnimationState::MOVE_BACK] = moveBackAnimation;
     Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", idleFrame);
     animationMap[AnimationState::MOVE_FRONT] = moveFrontAnimation;
