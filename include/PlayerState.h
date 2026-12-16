@@ -11,13 +11,12 @@
 class PlayerState{
     public:
     PlayerState(GLFWwindow* window, AnimationPlayer* player, CharacterAnimation* characterAnimator);
-    CharacterState getState();
-    void  trial_thread();
+    void  updateState();
     private:
     AnimationPlayer* player;
     CharacterAnimation* characterAnimator;
     bool isKeyPress();
-    std::atomic<CharacterState> currentState{IDLE};
+    CharacterState currentState{IDLE};
     GLFWwindow* window;
 };
 

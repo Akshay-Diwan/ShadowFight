@@ -46,11 +46,6 @@ bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skele
     float width = 800.0f;
     float height = 600.0f;
 
-    // glm::mat4 projection = glm::ortho(
-    //     -76.9144, 1063.247
-    //     -43.4902, 235.561
-    //     -57.4764, 67.3102
-    // );
     glm::mat4 projection = glm::ortho(
         -width / 2.0f,
          width / 2.0f,

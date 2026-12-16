@@ -28,13 +28,6 @@ void AnimationPlayer::play()
     playing = true;
 }
 
-
-void AnimationPlayer::pause()
-{
-    playing = false;
-}
-
-
 void AnimationPlayer::stop()
 {
     playing = false;

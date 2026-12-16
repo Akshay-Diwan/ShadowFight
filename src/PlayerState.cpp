@@ -3,8 +3,6 @@
 #include "glad/gl.h"
 #include "GLFW/glfw3.h"
 #include "iostream"
-#include <thread>
-#include <chrono>
 #include "CharacterAnimation.h"
 #include "animation/AnimationPlayer.h"
 #include "animation/loader.h"
@@ -17,18 +15,14 @@ window(window)
     this->characterAnimator = characterAnimator;
 };
 
-CharacterState PlayerState::getState(){
-    return currentState.load();
-}
-
 bool PlayerState::isKeyPress(){
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
     {
-        if(currentState.load() != DOUBLE_PUNCH){
+        if(currentState != DOUBLE_PUNCH){
             std::cout << "Key Pressed" << std::endl;
-            currentState.store(DOUBLE_PUNCH);
+            currentState = DOUBLE_PUNCH;
             std::cout << "Stored current State" << std::endl;
-            characterAnimator->setAnimation(currentState.load());
+            characterAnimator->setAnimation(currentState);
             return true;
         }
         return false;
@@ -36,11 +30,11 @@ bool PlayerState::isKeyPress(){
     else return false;
 }
 
-void PlayerState::trial_thread(){
-        CharacterState state = currentState.load();
+void PlayerState::updateState(){
+        CharacterState state = currentState;
         if(state != IDLE){
             if(!player->isPlaying()){
-                currentState.store(IDLE);
+                currentState = IDLE;
                 AnimationFrame newIdle = createAbsoluteFrame(characterAnimator->getIdle(), *player->getCurrentFrame());
                 characterAnimator->setIdle(newIdle);
             }

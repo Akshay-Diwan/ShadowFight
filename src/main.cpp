@@ -6,6 +6,12 @@
 #include "CharacterAnimation.h"
 #include "PlayerState.h"
 #include "thread"
+
+void framebuffer_size_callback(GLFWwindow* window, int width, int height)
+{
+glViewport(0, 0, width, height);
+}
+
 int main()
 {
     if (!glfwInit())
@@ -66,9 +72,10 @@ int main()
     CharacterAnimation playerAnimation(window, &player);
     PlayerState playerState(window, &player, &playerAnimation);
 
+    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     while (!glfwWindowShouldClose(window))
     {
-        playerState.trial_thread();
+        playerState.updateState();
         bgRenderer.render("C:/Users/AKSHAY/Desktop/ShadowFight/assets/background.png");
         playerAnimation.updateFrame();
         glfwSwapBuffers(window);
@@ -80,3 +87,4 @@ int main()
 
     return 0;
 }
+

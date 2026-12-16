@@ -13,7 +13,6 @@ public:
     void setAnimation(const Animation* animation);
 
     void play();
-    void pause();
     void stop();
 
     void update(float deltaTime);
