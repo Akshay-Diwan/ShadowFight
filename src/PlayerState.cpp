@@ -2,10 +2,8 @@
 #include "CharacterState.h"
 #include "glad/gl.h"
 #include "GLFW/glfw3.h"
-#include "iostream"
 #include "CharacterAnimation.h"
 #include "animation/AnimationPlayer.h"
-#include "animation/loader.h"
 
 PlayerState::PlayerState(GLFWwindow* window, AnimationPlayer* player, CharacterAnimation* characterAnimator)
 :
@@ -13,8 +11,14 @@ window(window)
 {
     this->player = player;
     this->characterAnimator = characterAnimator;
-    this->characterAnimator->bindState(&currentState);
+    if (this->characterAnimator) {
+        this->characterAnimator->bindState(&currentState);
+    }
 };
+
+CharacterState& PlayerState::getState() {
+    return currentState;
+}
 
 const CharacterState& PlayerState::getState() const {
     return currentState;
@@ -24,31 +28,21 @@ CharacterAnimation* PlayerState::getAnimator() const {
     return characterAnimator;
 }
 
-bool PlayerState::isKeyPress(){
-    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
-    {
-        if(currentState != DOUBLE_PUNCH){
-            std::cout << "Key Pressed" << std::endl;
-            currentState = DOUBLE_PUNCH;
-            std::cout << "Stored current State" << std::endl;
-            characterAnimator->setAnimation(currentState);
-            return true;
-        }
-        return false;
+void PlayerState::updateState() {
+    // State-transition system
+    if (currentState == CharacterState::IDLE) {
+        if (hp == 0){ transitionTo(CharacterState::KO); }
+        else if (isAttacked){ transitionTo(CharacterState::BLOCK); }
+        else if (hasAttackKeyPress()) { transitionTo(CharacterState::ATTACKING); }
+        else if (hasMoveKeyPress()) { transitionTo(CharacterState::MOVING);}
+    }  
+    else if (currentState == CharacterState::BLOCK) {
+        return;
     }
-    else return false;
-}
-
-void PlayerState::updateState(){
-        CharacterState state = currentState;
-        if(state != IDLE){
-            if(!player->isPlaying()){
-                currentState = IDLE;
-                AnimationFrame newIdle = createAbsoluteFrame(characterAnimator->getIdle(), *player->getCurrentFrame());
-                characterAnimator->setIdle(newIdle);
-            }
+    else if (currentState == CharacterState::ATTACKING || currentState == CharacterState::MOVING || currentState == CharacterState::BEING_ATTACKED || currentState == CharacterState::FALLEN) {
+        if (isAttacked) {
+            transitionTo(CharacterState::BEING_ATTACKED);
         }
-        else {
-            isKeyPress();
-        }
+    }
+    stateHandler(false);
 }

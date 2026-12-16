@@ -19,7 +19,7 @@ public:
     bool isPlaying();
 
     const AnimationFrame* getCurrentFrame() const;
-    const AnimationFrame* setCurrentAsIdle();
+    const AnimationFrame* getLastFrame() const;
 
 private:
 

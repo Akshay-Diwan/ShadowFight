@@ -127,7 +127,7 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
 
         AnimationFrame animationFrame;
         animationFrame.nodes.reserve(nodeCount);
-        std::cout << "Frame: " << frame << "\n";
+        // std::cout << "Frame: " << frame << "\n";
         for (int node = 0; node < nodeCount; ++node)
         {
             float x;
@@ -152,24 +152,24 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             position.x = x - idleFrame.nodes[node].x;
             position.y = (-binZ) - idleFrame.nodes[node].y;
             position.z = binY - idleFrame.nodes[node].z;
-            std::cout << position.x << " " << position.y << " " << position.z << "\n";
-            minX = std::min(minX, position.x);
-            maxX = std::max(maxX, position.x);
+            // std::cout << position.x << " " << position.y << " " << position.z << "\n";
+            // minX = std::min(minX, position.x);
+            // maxX = std::max(maxX, position.x);
 
-            minY = std::min(minY, position.y);
-            maxY = std::max(maxY, position.y);
+            // minY = std::min(minY, position.y);
+            // maxY = std::max(maxY, position.y);
 
-            minZ = std::min(minZ, position.z);
-            maxZ = std::max(maxZ, position.z);
+            // minZ = std::min(minZ, position.z);
+            // maxZ = std::max(maxZ, position.z);
 
             animationFrame.nodes.push_back(position);
         }
 
         animation.frames.push_back(std::move(animationFrame));
     }
-    std::cout << "Coordinates : " << "\n"  
-    << "X: " << minX << ", " << maxX << "\n"
-    << "Y: " << minY << ", " << maxY << "\n"
-    << "Z: " << minZ << ", " << maxZ << std::endl;
+    // std::cout << "Coordinates : " << "\n"  
+    // << "X: " << minX << ", " << maxX << "\n"
+    // << "Y: " << minY << ", " << maxY << "\n"
+    // << "Z: " << minZ << ", " << maxZ << std::endl;
     return animation;
 }

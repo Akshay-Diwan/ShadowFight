@@ -2,14 +2,21 @@
 #include "CharacterAnimation.h"
 #include "iostream"
 #include "animation/AnimationPlayer.h"
+#include "AnimationState.h"
 CharacterAnimation::CharacterAnimation(GLFWwindow* window, AnimationPlayer* player)
 : 
 window(window),
 player(player)
 {
-    setIdle(loadInitialIdleFrame());
-    Animation animation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", idleFrame);
-    animationMap[DOUBLE_PUNCH] = animation;
+    idleFrame = loadInitialIdleFrame();
+    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/heavy_punch.bin", idleFrame);
+    animationMap[AnimationState::KICK] = kickAnimation;
+    Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", idleFrame);
+    animationMap[AnimationState::DOUGH] = doughAnimation;
+    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/step_back.bin", idleFrame);
+    animationMap[AnimationState::MOVE_BACK] = moveBackAnimation;
+    Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", idleFrame);
+    animationMap[AnimationState::MOVE_FRONT] = moveFrontAnimation;
      std::cout << "Idle nodes: "
           << idleFrame.nodes.size()
           << std::endl;
@@ -25,34 +32,35 @@ void CharacterAnimation::bindState(CharacterState* sharedState)
 {
     state = sharedState;
 }
-void CharacterAnimation::setIdle(const AnimationFrame& frame){
-        if (state) {
-            *state = IDLE;
+void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
+        if(frame == nullptr){
+            idleFrame = createAbsoluteFrame(idleFrame, *player->getLastFrame());
+            return;
         }
-        idleFrame = frame;
+        idleFrame = *frame;
 }
 AnimationFrame CharacterAnimation::getIdle(){
     return idleFrame;
 }
-void CharacterAnimation::setAnimation(CharacterState newState)
+
+
+void CharacterAnimation::setAnimation(AnimationState newState)
 {
     auto it = animationMap.find(newState);
 
     if (it == animationMap.end()) {
-        std::cerr << "Animation not found in map\n";
+        std::cerr << "Animation not found in map for state\n";
         return;
     }
-    if (state) {
-        *state = newState;
-    }
+    // Playback only: the state machine (PlayerState) owns currentState.
     player->setAnimation(&it->second);
     player->play();
 }
 
 void CharacterAnimation::updateFrame()
 {
-    CharacterState currentState = state ? *state : IDLE;
-    if (currentState == IDLE) {
+    CharacterState currentState = state ? *state : CharacterState::IDLE;
+    if (currentState == CharacterState::IDLE) {
         handleIDLE();
     }
     else {
@@ -61,8 +69,15 @@ void CharacterAnimation::updateFrame()
 }
 
 void CharacterAnimation::handleIDLE(){
+    // Render idle pose. If an attack clip exists, use its first frame as a base pose reference
+    // the same way the previous code did; otherwise render the idle frame as both.
+    auto it = animationMap.find(AnimationState::KICK);
+    const AnimationFrame& baseFrame = (it != animationMap.end() && !it->second.frames.empty())
+        ? it->second.frames[0]
+        : idleFrame;
+
     renderer.renderFrame(
-        animationMap[DOUBLE_PUNCH].frames[0],
+        baseFrame,
         skeleton,
         idleFrame
     );

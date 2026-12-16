@@ -1,14 +1,11 @@
 #pragma once
 
-enum CharacterState{
+enum class CharacterState {
     IDLE,
-
-    SINGLE_PUNCH,
-    DOUBLE_PUNCH,
-    
-    SINGLE_KICK,
-    DOUBLE_KICK,
-
-    MOVE_LEFT,
-    MOVE_RIGHT
+    KO,
+    BLOCK,
+    ATTACKING,
+    MOVING,
+    BEING_ATTACKED,
+    FALLEN
 };

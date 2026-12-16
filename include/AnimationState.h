@@ -1,0 +1,10 @@
+#pragma once 
+enum class AnimationState {
+    IDLE,
+    DOUBLE_PUNCH,
+    KICK,
+    FRONT_KICK,
+    MOVE_BACK,
+    MOVE_FRONT,
+    DOUGH,
+};

@@ -82,3 +82,9 @@ AnimationPlayer::getCurrentFrame() const
 
     return &animation->frames[currentFrame];
 }
+
+const AnimationFrame*
+AnimationPlayer::getLastFrame() const 
+{
+    return &animation->frames[animation->frameCount - 1];
+}
