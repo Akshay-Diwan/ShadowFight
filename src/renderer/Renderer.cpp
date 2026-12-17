@@ -88,6 +88,7 @@ void Renderer::renderFrame(
     const Skeleton& skeleton,
     const AnimationFrame& idleFrame)
 {
+    setCOMPosition(idleFrame.nodes[18].x + frame.nodes[18].x,idleFrame.nodes[18].y + frame.nodes[18].y);
     capsuleShader.use();
     for (Capsule& capsule : capsules)
     {

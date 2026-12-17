@@ -16,14 +16,6 @@ window(window)
     }
 };
 
-CharacterState& PlayerState::getState() {
-    return currentState;
-}
-
-const CharacterState& PlayerState::getState() const {
-    return currentState;
-}
-
 CharacterAnimation* PlayerState::getAnimator() const {
     return characterAnimator;
 }

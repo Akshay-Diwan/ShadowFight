@@ -3,7 +3,7 @@
 
 enum NodeId
 {
-  NTop              ,
+  NTop      ,
   NNeck,
   NShoulder_2,
   NShoulder_1,

@@ -20,6 +20,7 @@ public:
     void setAnimation(AnimationState state);
     AnimationFrame getIdle();
     void bindState(CharacterState* sharedState);
+    Renderer* getRenderer();
 
 private:
     void handleIDLE();

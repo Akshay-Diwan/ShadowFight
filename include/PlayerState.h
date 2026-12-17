@@ -8,9 +8,7 @@
 class PlayerState{
     public:
     PlayerState(GLFWwindow* window, AnimationPlayer* player, CharacterAnimation* characterAnimator);
-    void  updateState();
-    CharacterState& getState();
-    const CharacterState& getState() const;
+    void updateState();
     CharacterAnimation* getAnimator() const;
 
     private:
@@ -22,7 +20,7 @@ class PlayerState{
     void handleBeingAttacked(bool isTransistion);
     void handleFallen(bool isTransistion);
     void handleKO(bool isTransistion);
-
+    
     // Transition helpers.
     void transitionTo(CharacterState nextState);
     void stateHandler(bool isTransistion);

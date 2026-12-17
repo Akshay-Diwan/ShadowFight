@@ -50,7 +50,9 @@ void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
 AnimationFrame CharacterAnimation::getIdle(){
     return idleFrame;
 }
-
+Renderer* CharacterAnimation::getRenderer(){
+    return &this->renderer;
+}
 
 void CharacterAnimation::setAnimation(AnimationState newState)
 {

@@ -34,11 +34,12 @@ public:
         const Skeleton& skeleton
     );
 
+    void (*setCOMPosition)(float, float);
 
-private:
-GLuint shaderProgram;
-Shader capsuleShader;
-GLint projectionLocation;
-GLint viewLocation;
-GLint modelLocation;
+    private:
+    GLuint shaderProgram;
+    Shader capsuleShader;
+    GLint projectionLocation;
+    GLint viewLocation;
+    GLint modelLocation;
 };

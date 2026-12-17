@@ -152,6 +152,9 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             position.x = x - idleFrame.nodes[node].x;
             position.y = ((-binZ)) - idleFrame.nodes[node].y;
             position.z = binY - idleFrame.nodes[node].z;
+            // if(node == 18){
+            //     std::cout << filename << " X: " << position.x << std::endl;
+            // }
             // std::cout << position.x << " " << position.y << " " << position.z << "\n";
             // minX = std::min(minX, position.x);
             // maxX = std::max(maxX, position.x);

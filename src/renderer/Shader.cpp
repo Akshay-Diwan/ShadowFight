@@ -186,7 +186,7 @@ void Shader::setVec3(
     );
 }
 
-void Shader::setMat4(const std::string& name, glm::mat4& matrix) const
+void Shader::setMat4(const std::string& name,const glm::mat4& matrix) const
 {
     GLint location =
         glGetUniformLocation(
@@ -199,5 +199,27 @@ void Shader::setMat4(const std::string& name, glm::mat4& matrix) const
          1,
         GL_FALSE,
         glm::value_ptr(matrix)
+    );
+}
+
+void Shader::setInt(
+    const std::string& name,
+    int value
+) const
+{
+    glUniform1i(
+        glGetUniformLocation(programID, name.c_str()),
+        value
+    );
+}
+
+void Shader::setFloat(
+    const std::string& name,
+    float value
+) const
+{
+    glUniform1f(
+        glGetUniformLocation(programID, name.c_str()),
+        value
     );
 }

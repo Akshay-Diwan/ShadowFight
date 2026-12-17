@@ -1,12 +1,17 @@
 #version 330 core
 
-out vec4 FragColor;
-
 in vec2 TexCoord;
 
+out vec4 FragColor;
+
 uniform sampler2D backgroundTexture;
+uniform float opacity;
 
 void main()
 {
-    FragColor = texture(backgroundTexture, TexCoord);
+    vec4 color = texture(backgroundTexture, TexCoord);
+
+    color.a *= opacity;
+
+    FragColor = color;
 }

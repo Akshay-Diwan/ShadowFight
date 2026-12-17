@@ -10,7 +10,16 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
 glViewport(0, 0, width, height);
 }
-
+glm::vec2 player1Position;
+glm::vec2 player2Position;
+glm::vec2 defaultPosition;
+void setPlayer1Posititon(float x, float y){
+    player1Position = glm::vec2(x - defaultPosition.x, y);
+    // std::cout << player1Position.x << std::endl;
+}
+void setPlayer2Posititon(float x, float y){
+    player2Position = glm::vec2(x, y);
+}
 int main()
 {
     if (!glfwInit())
@@ -63,19 +72,21 @@ int main()
 
     
     BackgroundRenderer bgRenderer;
-    if(!bgRenderer.initialize()){
-        std::cerr << "BackgroundRenderer initialization failed\n";
-        return -1;
-    }
     AnimationPlayer player;
     CharacterAnimation playerAnimation(window, &player);
+    defaultPosition = glm::vec2(playerAnimation.getIdle().nodes[18].x, playerAnimation.getIdle().nodes[18].y);
     PlayerState playerState(window, &player, &playerAnimation);
+    playerAnimation.getRenderer()->setCOMPosition = setPlayer1Posititon;
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     while (!glfwWindowShouldClose(window))
     {
+        glClear(
+            GL_COLOR_BUFFER_BIT |
+            GL_DEPTH_BUFFER_BIT
+        );
         playerState.updateState();
-        bgRenderer.render("C:/Users/AKSHAY/Desktop/ShadowFight/assets/background.png");
+        bgRenderer.render(player1Position);
         playerAnimation.updateFrame();
         glfwSwapBuffers(window);
         glfwPollEvents();

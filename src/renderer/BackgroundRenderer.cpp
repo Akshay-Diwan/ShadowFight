@@ -1,5 +1,7 @@
+#include <glad/gl.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include "renderer/BackgroundRenderer.h"
-
 #include <iostream>
 
 #define STB_IMAGE_IMPLEMENTATION
@@ -7,45 +9,68 @@
 
 
 BackgroundRenderer::BackgroundRenderer()
-    : backgroundShader("background")
+    : bgShader("background")
 {
+    setupQuad();
+    projection = glm::ortho(
+        0.0f,
+        1280.0f,
+        0.0f,
+        720.0f,
+        -1.0f,
+        1.0f
+    );
+    addLayer(
+    "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_bg.png",
+    {0, 0},
+    {2164, 720},
+    1.0f,
+    0.0f   
+    );
+    addLayer(
+    "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer2.png",
+    {0, 0},
+    {2164, 720},
+    1.0f,
+    0.5f
+    );
 }
 
 BackgroundRenderer::~BackgroundRenderer()
 {
-    if (vbo != 0)
-        glDeleteBuffers(1, &vbo);
+    for (const auto& layer : layers)
+    {
+        if (layer.textureID != 0)
+            glDeleteTextures(1, &layer.textureID);
+    }
 
-    if (vao != 0)
-        glDeleteVertexArrays(1, &vao);
+    if (VBO != 0)
+        glDeleteBuffers(1, &VBO);
+
+    if (VAO != 0)
+        glDeleteVertexArrays(1, &VAO);
 }
 
 
-bool BackgroundRenderer::initialize()
+void BackgroundRenderer::setupQuad()
 {
-    // --------------------------------------------------
-    // Fullscreen quad
-    // --------------------------------------------------
+    float vertices[] = {
+        // Position       // UV
+        0.0f, 0.0f,       0.0f, 0.0f,
+        1.0f, 0.0f,       1.0f, 0.0f,
+        1.0f, 1.0f,       1.0f, 1.0f,
 
-    float vertices[] =
-    {
-        // Position              // Texture coordinates
-
-        -1.0f,  1.0f, 0.0f,       0.0f, 1.0f,
-        -1.0f, -1.0f, 0.0f,       0.0f, 0.0f,
-         1.0f, -1.0f, 0.0f,       1.0f, 0.0f,
-
-        -1.0f,  1.0f, 0.0f,       0.0f, 1.0f,
-         1.0f, -1.0f, 0.0f,       1.0f, 0.0f,
-         1.0f,  1.0f, 0.0f,       1.0f, 1.0f
+        0.0f, 0.0f,       0.0f, 0.0f,
+        1.0f, 1.0f,       1.0f, 1.0f,
+        0.0f, 1.0f,       0.0f, 1.0f
     };
 
-    glGenVertexArrays(1, &vao);
-    glGenBuffers(1, &vbo);
+    glGenVertexArrays(1, &VAO);
+    glGenBuffers(1, &VBO);
 
-    glBindVertexArray(vao);
+    glBindVertexArray(VAO);
 
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
     glBufferData(
         GL_ARRAY_BUFFER,
@@ -55,68 +80,71 @@ bool BackgroundRenderer::initialize()
     );
 
     glVertexAttribPointer(
-        0,
-        3,
-        GL_FLOAT,
-        GL_FALSE,
-        5 * sizeof(float),
-        (void*)0
+        0, 2, GL_FLOAT, GL_FALSE,
+        4 * sizeof(float), (void*)0
     );
 
     glEnableVertexAttribArray(0);
 
-    // Texture coordinate attribute
     glVertexAttribPointer(
-        1,
-        2,
-        GL_FLOAT,
-        GL_FALSE,
-        5 * sizeof(float),
-        (void*)(3 * sizeof(float))
+        1, 2, GL_FLOAT, GL_FALSE,
+        4 * sizeof(float),
+        (void*)(2 * sizeof(float))
     );
 
     glEnableVertexAttribArray(1);
 
-    // Unbind
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
-
-    return true;
 }
 
 
-void BackgroundRenderer::render(const std::string& background_path)
+
+GLuint BackgroundRenderer::loadTexture(
+    const std::string& path)
 {
-    int width;
-    int height;
-    int channels;
+    int width, height, channels;
 
     stbi_set_flip_vertically_on_load(true);
 
-    unsigned char* image = stbi_load(
-        background_path.c_str(),
+    unsigned char* data = stbi_load(
+        path.c_str(),
         &width,
         &height,
         &channels,
-        4
+        0
     );
 
-    if (!image)
-    {
-        std::cerr
-            << "Failed to load background: "
-            << background_path
-            << std::endl;
-        return;
-    }
+    if (!data)
+        throw std::runtime_error(
+            "Failed to load background: " + path
+        );
 
+    GLenum format = GL_RGBA;
 
-    // Create texture
+    if (channels == 3)
+        format = GL_RGB;
+    else if (channels == 1)
+        format = GL_RED;
+
+    GLuint texture;
     glGenTextures(1, &texture);
+
     glBindTexture(GL_TEXTURE_2D, texture);
 
+    glTexImage2D(
+        GL_TEXTURE_2D,
+        0,
+        format,
+        width,
+        height,
+        0,
+        format,
+        GL_UNSIGNED_BYTE,
+        data
+    );
 
-    // Texture wrapping
+    glGenerateMipmap(GL_TEXTURE_2D);
+
     glTexParameteri(
         GL_TEXTURE_2D,
         GL_TEXTURE_WRAP_S,
@@ -129,12 +157,10 @@ void BackgroundRenderer::render(const std::string& background_path)
         GL_CLAMP_TO_EDGE
     );
 
-
-    // Texture filtering
     glTexParameteri(
         GL_TEXTURE_2D,
         GL_TEXTURE_MIN_FILTER,
-        GL_LINEAR
+        GL_LINEAR_MIPMAP_LINEAR
     );
 
     glTexParameteri(
@@ -143,61 +169,91 @@ void BackgroundRenderer::render(const std::string& background_path)
         GL_LINEAR
     );
 
+    stbi_image_free(data);
 
-    // Upload image
-    glTexImage2D(
-        GL_TEXTURE_2D,
-        0,
-        GL_RGBA,
-        width,
-        height,
-        0,
-        GL_RGBA,
-        GL_UNSIGNED_BYTE,
-        image
+    return texture;
+}
+
+void BackgroundRenderer::addLayer(
+    const std::string& imagePath,
+    const glm::vec2& position,
+    const glm::vec2& size,
+    float opacity,
+    float parallaxFactor
+)
+{
+    BackgroundLayer layer;
+
+    layer.textureID = loadTexture(imagePath);
+    layer.position = position;
+    layer.size = size;
+    layer.opacity = opacity;
+    layer.parallaxFactor = parallaxFactor;
+
+    layers.push_back(layer);
+}
+
+
+void BackgroundRenderer::render(glm::vec2 offset)
+{
+    offset.x;
+    bgShader.use();
+    glEnable(GL_BLEND);
+    glBlendFunc(
+        GL_SRC_ALPHA,
+        GL_ONE_MINUS_SRC_ALPHA
     );
 
-
-    glGenerateMipmap(GL_TEXTURE_2D);
-
-    stbi_image_free(image);
-    backgroundShader.use();
-
-
-    // --------------------------------------------------
-    // Tell shader to use texture unit 0
-    // --------------------------------------------------
-
-    GLint textureLocation =
-        glGetUniformLocation(
-            backgroundShader.getProgram(),
-            "backgroundTexture"
-        );
-
-    glUniform1i(textureLocation, 0);
-
-
-    // --------------------------------------------------
-    // Bind texture
-    // --------------------------------------------------
+    glDisable(GL_DEPTH_TEST);
 
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, texture);
 
+    bgShader.setInt("backgroundTexture", 0);
 
-    // --------------------------------------------------
-    // Draw fullscreen quad
-    // --------------------------------------------------
-    glBindVertexArray(vao);
-    glDrawArrays(
-        GL_TRIANGLES,
-        0,
-        6
+    bgShader.setMat4(
+        "uProjection",
+        projection
     );
 
+    glBindVertexArray(VAO);
+
+    for (const auto& layer : layers)
+    {
+        if (!layer.visible)
+            continue;
+
+        glm::vec2 renderedPosition = glm::vec2(layer.position.x - offset.x * layer.parallaxFactor, layer.position.y);
+
+        glm::mat4 model(1.0f);
+
+        model = glm::translate(
+            model,
+            glm::vec3(renderedPosition, 0.0f)
+        );
+
+        model = glm::scale(
+            model,
+            glm::vec3(layer.size, 1.0f)
+        );
+
+        bgShader.setMat4("uModel", model);
+
+        bgShader.setFloat(
+            "opacity",
+            layer.opacity
+        );
+
+        glBindTexture(
+            GL_TEXTURE_2D,
+            layer.textureID
+        );
+
+        glDrawArrays(
+            GL_TRIANGLES,
+            0,
+            6
+        );
+    }
     glBindVertexArray(0);
-    // --------------------------------------------------
-    // Cleanup texture
-    // --------------------------------------------------
-    glDeleteTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, 0);
 }
