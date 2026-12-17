@@ -7,4 +7,7 @@ enum class AnimationState {
     MOVE_BACK,
     MOVE_FRONT,
     DOUGH,
+    JUMP,
+    FRONT_ROLL,
+    FRONT_FLIP
 };

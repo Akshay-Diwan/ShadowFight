@@ -9,7 +9,7 @@
 AnimationFrame loadInitialIdleFrame()
 {
     std::ifstream file(
-        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/step_front.bin",
+        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin",
         std::ios::binary
     );
 
@@ -58,7 +58,7 @@ AnimationFrame loadInitialIdleFrame()
 
         NodePosition position;
         position.x = x;
-        position.y = -binZ;
+        position.y = -(binZ);
         position.z = binY;
 
         animationFrame.nodes.push_back(position);
@@ -150,7 +150,7 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             // x, y, z
 
             position.x = x - idleFrame.nodes[node].x;
-            position.y = (-binZ) - idleFrame.nodes[node].y;
+            position.y = ((-binZ)) - idleFrame.nodes[node].y;
             position.z = binY - idleFrame.nodes[node].z;
             // std::cout << position.x << " " << position.y << " " << position.z << "\n";
             // minX = std::min(minX, position.x);

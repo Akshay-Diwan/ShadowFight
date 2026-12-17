@@ -11,12 +11,20 @@ player(player)
     idleFrame = loadInitialIdleFrame();
     Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", idleFrame);
     animationMap[AnimationState::KICK] = kickAnimation;
+    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Double_Punch.bin", idleFrame);
+    animationMap[AnimationState::DOUBLE_PUNCH] = punchAnimation;
     Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", idleFrame);
     animationMap[AnimationState::DOUGH] = doughAnimation;
     Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", idleFrame);
     animationMap[AnimationState::MOVE_BACK] = moveBackAnimation;
     Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", idleFrame);
     animationMap[AnimationState::MOVE_FRONT] = moveFrontAnimation;
+    Animation JumpAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/jump.bin", idleFrame);
+    animationMap[AnimationState::JUMP] = JumpAnimation;
+    Animation frontFlipAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_roll.bin", idleFrame);
+    animationMap[AnimationState::FRONT_ROLL] = frontFlipAnimation;
+    Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", idleFrame);
+    animationMap[AnimationState::FRONT_FLIP] = frontRollAnimation;
      std::cout << "Idle nodes: "
           << idleFrame.nodes.size()
           << std::endl;

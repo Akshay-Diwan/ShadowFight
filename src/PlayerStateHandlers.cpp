@@ -80,7 +80,13 @@ void PlayerState::handleAttacking(bool isTransistion) {
 
 void PlayerState::handleMoving(bool isTransistion) {
     if(isTransistion){
-        if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS){
+        if(glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS && glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS){
+            characterAnimator->setAnimation(AnimationState::FRONT_FLIP);
+        }
+        else if(glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS && glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS){
+            characterAnimator->setAnimation(AnimationState::FRONT_ROLL);
+        }
+        else if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS){
             characterAnimator->setAnimation(AnimationState::MOVE_BACK);
         }
         else if(glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS){
@@ -88,6 +94,9 @@ void PlayerState::handleMoving(bool isTransistion) {
         }
         else if(glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS){
             characterAnimator->setAnimation(AnimationState::MOVE_FRONT);
+        }
+        else if(glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS){
+            characterAnimator->setAnimation(AnimationState::JUMP);
         }
     }
     else {

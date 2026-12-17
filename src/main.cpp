@@ -39,7 +39,7 @@ int main()
             nullptr,
             nullptr
         );
-
+    glfwSetWindowAspectRatio(window, 16, 9);
     if (!window)
     {
         std::cerr << "Failed to create window\n";
