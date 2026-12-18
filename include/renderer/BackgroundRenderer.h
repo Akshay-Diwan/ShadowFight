@@ -17,6 +17,7 @@ struct BackgroundLayer
     float parallaxFactor = 0.0f;
     float opacity = 1.0f;
     bool visible = true;
+    bool repeat = false;
 };
 
 class BackgroundRenderer
@@ -24,6 +25,9 @@ class BackgroundRenderer
 private:
     GLuint VAO = 0;
     GLuint VBO = 0;
+    GLuint repVAO = 0;
+    GLuint repVBO = 0;
+    GLuint repEBO = 0;
     float offsetX = 0;
     std::vector<BackgroundLayer> layers;
 
@@ -37,13 +41,14 @@ public:
         const glm::vec2& position,
         const glm::vec2& size,
         float opacity = 1.0f,
-        float parallaxFactor = 0.0f
+        float parallaxFactor = 0.0f,
+        bool repeat = false
     );
     void render(glm::vec2 offset);
 
 private:
     glm::mat4 projection;
     Shader bgShader;
-    GLuint loadTexture(const std::string& path);
+    GLuint loadTexture(const std::string& path, bool repeat = false);
     void setupQuad();
 };

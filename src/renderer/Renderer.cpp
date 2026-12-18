@@ -49,8 +49,8 @@ bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skele
     glm::mat4 projection = glm::ortho(
         -width / 2.0f,
          width / 2.0f,
-        -height / 2.0f,
-         height / 2.0f,
+        -height / 2.0f - 40.0f,
+         height / 2.0f - 40.0f,
         0.1f,
         2000.0f
     );

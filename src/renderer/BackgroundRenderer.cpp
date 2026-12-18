@@ -21,19 +21,35 @@ BackgroundRenderer::BackgroundRenderer()
         1.0f
     );
     addLayer(
-    "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_bg.png",
-    {0, 0},
-    {2164, 720},
-    1.0f,
-    0.0f   
+        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_bg.png",
+        {0, 0},
+        {2164, 720},
+        1.0f,
+        0.0f   
     );
     addLayer(
-    "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer2.png",
-    {0, 0},
-    {2164, 720},
-    1.0f,
-    0.5f
+        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer2.png",
+        {0, 0},
+        {2164, 720},
+        1.0f,
+        1.0f
     );
+    addLayer(
+        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer3_bar_left.png",
+        {103, 0},
+        {103,720},
+        1.0f,
+        1.0f
+    );
+    addLayer(
+        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer3_floor.png",
+        {170, 0},
+        {2164,110},
+        1.0f,
+        1.0f,
+        true
+    );
+    
 }
 
 BackgroundRenderer::~BackgroundRenderer()
@@ -95,12 +111,55 @@ void BackgroundRenderer::setupQuad()
     glEnableVertexAttribArray(1);
 
     glBindVertexArray(0);
+    
+    
+    float repVertices[] = {
+        0.0f, 0.0f,       0.0f, 0.0f,
+        1.0f, 0.0f,       5.0f, 0.0f,
+        1.0f, 1.0f,       5.0f, 1.0f,
+
+        0.0f, 0.0f,       0.0f, 0.0f,
+        1.0f, 1.0f,       5.0f, 1.0f,
+        0.0f, 1.0f,       0.0f, 1.0f
+    };
+
+    glGenVertexArrays(1, &repVAO);
+    glGenBuffers(1, &repVBO);
+
+    glBindVertexArray(repVAO);
+
+    glBindBuffer(GL_ARRAY_BUFFER, repVBO);
+    glBufferData(
+        GL_ARRAY_BUFFER,
+        sizeof(repVertices),
+        repVertices,
+        GL_STATIC_DRAW
+    );
+
+    // Position attribute
+    glVertexAttribPointer(
+        0, 2, GL_FLOAT, GL_FALSE,
+        4 * sizeof(float), (void*)0
+    );
+
+    glEnableVertexAttribArray(0);
+
+    glVertexAttribPointer(
+        1, 2, GL_FLOAT, GL_FALSE,
+        4 * sizeof(float),
+        (void*)(2 * sizeof(float))
+    );
+    glEnableVertexAttribArray(1);
+
+    glBindVertexArray(0);
+
+    
 }
 
 
 
 GLuint BackgroundRenderer::loadTexture(
-    const std::string& path)
+    const std::string& path, bool repeat)
 {
     int width, height, channels;
 
@@ -148,13 +207,13 @@ GLuint BackgroundRenderer::loadTexture(
     glTexParameteri(
         GL_TEXTURE_2D,
         GL_TEXTURE_WRAP_S,
-        GL_CLAMP_TO_EDGE
+        repeat? GL_REPEAT : GL_CLAMP_TO_EDGE 
     );
 
     glTexParameteri(
         GL_TEXTURE_2D,
         GL_TEXTURE_WRAP_T,
-        GL_CLAMP_TO_EDGE
+        repeat? GL_REPEAT : GL_CLAMP_TO_EDGE
     );
 
     glTexParameteri(
@@ -179,17 +238,18 @@ void BackgroundRenderer::addLayer(
     const glm::vec2& position,
     const glm::vec2& size,
     float opacity,
-    float parallaxFactor
+    float parallaxFactor,
+    bool repeat
 )
 {
     BackgroundLayer layer;
 
-    layer.textureID = loadTexture(imagePath);
+    layer.textureID = loadTexture(imagePath, repeat);
     layer.position = position;
     layer.size = size;
     layer.opacity = opacity;
     layer.parallaxFactor = parallaxFactor;
-
+    layer.repeat = repeat;
     layers.push_back(layer);
 }
 
@@ -247,7 +307,13 @@ void BackgroundRenderer::render(glm::vec2 offset)
             GL_TEXTURE_2D,
             layer.textureID
         );
+        if(layer.repeat){
+            glBindVertexArray(repVAO);
 
+        }
+        else {
+            glBindVertexArray(VAO);
+        }
         glDrawArrays(
             GL_TRIANGLES,
             0,
