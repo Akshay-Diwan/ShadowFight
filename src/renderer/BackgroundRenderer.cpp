@@ -3,7 +3,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "renderer/BackgroundRenderer.h"
 #include <iostream>
-
+#include "algorithm"
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
@@ -32,21 +32,21 @@ BackgroundRenderer::BackgroundRenderer()
         {0, 0},
         {2164, 720},
         1.0f,
-        1.0f
+        1.5f
     );
     addLayer(
         "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer3_bar_left.png",
         {103, 0},
         {103,720},
         1.0f,
-        1.0f
+        1.5f
     );
     addLayer(
         "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer3_floor.png",
         {170, 0},
         {2164,110},
         1.0f,
-        1.0f,
+        1.5f,
         true
     );
     
@@ -256,7 +256,7 @@ void BackgroundRenderer::addLayer(
 
 void BackgroundRenderer::render(glm::vec2 offset)
 {
-    offset.x;
+    std::cout << offset.x << std::endl;
     bgShader.use();
     glEnable(GL_BLEND);
     glBlendFunc(
@@ -281,8 +281,8 @@ void BackgroundRenderer::render(glm::vec2 offset)
     {
         if (!layer.visible)
             continue;
-
-        glm::vec2 renderedPosition = glm::vec2(layer.position.x - offset.x * layer.parallaxFactor, layer.position.y);
+        float offsetX = std::min(188.058f, std::max(49.3146f, offset.x));
+        glm::vec2 renderedPosition = glm::vec2(layer.position.x - (offsetX * offsetX * (layer.parallaxFactor/100) + offsetX * layer.parallaxFactor), layer.position.y);
 
         glm::mat4 model(1.0f);
 

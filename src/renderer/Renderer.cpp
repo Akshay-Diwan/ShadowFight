@@ -43,14 +43,14 @@ bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skele
         up
     );
 
-    float width = 1200.0f;
-    float height = 675.0f;
+    float width = 900.0f;
+    float height = 506.25f; 
 
     glm::mat4 projection = glm::ortho(
         -width / 2.0f,
          width / 2.0f,
-        -height / 2.0f - 40.0f,
-         height / 2.0f - 40.0f,
+        -height / 2.0f - 100.0f,
+         height / 2.0f - 100.0f,
         0.1f,
         2000.0f
     );
@@ -83,12 +83,16 @@ void Renderer::initialRender(
         capsule.initializeBuffers();
     }
 }
+glm::vec3 Renderer::getOffset(){
+    return offset;
+}
 void Renderer::renderFrame(
     const AnimationFrame& frame,
     const Skeleton& skeleton,
     const AnimationFrame& idleFrame)
 {
-    setCOMPosition(idleFrame.nodes[18].x + frame.nodes[18].x,idleFrame.nodes[18].y + frame.nodes[18].y);
+    offset = glm::vec3(frame.nodes[18].x, frame.nodes[18].y, 0);
+    setCOMPosition(idleFrame.nodes[18].x + frame.nodes[18].x,idleFrame.nodes[18].y + frame.nodes[18].y, false);
     capsuleShader.use();
     for (Capsule& capsule : capsules)
     {
@@ -108,7 +112,9 @@ void Renderer::renderFrame(
             idleFrame.nodes[it->second[1]];
 
         glm::vec3 p1(node1.x + deltaNode1.x, node1.y + deltaNode1.y, node1.z + deltaNode1.z);
+        p1 = p1 - offset;
         glm::vec3 p2(node2.x + deltaNode2.x, node2.y + deltaNode2.y, node2.z + deltaNode2.z);
+        p2 = p2 - offset;
 
         capsule.transformMesh(p1, p2);
         capsuleShader.setMat4("uModel", capsule.transform);

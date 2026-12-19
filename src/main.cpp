@@ -11,10 +11,17 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 glViewport(0, 0, width, height);
 }
 glm::vec2 player1Position;
+glm::vec2 player1Offset = glm::vec2(0, 0);
 glm::vec2 player2Position;
+glm::vec2 player2Offset = glm::vec2(0, 0);
 glm::vec2 defaultPosition;
-void setPlayer1Posititon(float x, float y){
-    player1Position = glm::vec2(x - defaultPosition.x, y);
+void setPlayer1Posititon(float x, float y, bool isOffset){
+    if(isOffset){
+        player1Offset += glm::vec2(x, y);
+    }
+    else {
+        player1Position = player1Offset + glm::vec2(x - defaultPosition.x, y);
+    }
     // std::cout << player1Position.x << std::endl;
 }
 void setPlayer2Posititon(float x, float y){

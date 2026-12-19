@@ -20,10 +20,6 @@ public:
         const AnimationFrame& frame,
         const Skeleton& skeleton
     );
-    void renderIdleFrame(
-        const Skeleton& skeletion,
-        const AnimationFrame& idleFrame
-    );
     void renderFrame(
         const AnimationFrame& frame,
         const Skeleton& skeleton,
@@ -33,8 +29,9 @@ public:
         const AnimationFrame& idleFrame,
         const Skeleton& skeleton
     );
-
-    void (*setCOMPosition)(float, float);
+    glm::vec3 getOffset();
+    void (*setCOMPosition)(float, float, bool);
+    
 
     private:
     GLuint shaderProgram;
@@ -42,4 +39,5 @@ public:
     GLint projectionLocation;
     GLint viewLocation;
     GLint modelLocation;
+    glm::vec3 offset;
 };

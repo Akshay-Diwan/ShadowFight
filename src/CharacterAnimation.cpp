@@ -11,7 +11,7 @@ player(player)
     idleFrame = loadInitialIdleFrame();
     Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", idleFrame);
     animationMap[AnimationState::KICK] = kickAnimation;
-    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Double_Punch.bin", idleFrame);
+    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/punch.bin", idleFrame);
     animationMap[AnimationState::DOUBLE_PUNCH] = punchAnimation;
     Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", idleFrame);
     animationMap[AnimationState::DOUGH] = doughAnimation;
@@ -42,7 +42,9 @@ void CharacterAnimation::bindState(CharacterState* sharedState)
 }
 void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
         if(frame == nullptr){
-            idleFrame = createAbsoluteFrame(idleFrame, *player->getLastFrame());
+            glm::vec3 offset = renderer.getOffset();   
+            renderer.setCOMPosition(offset.x, offset.y, true);
+            idleFrame = createAbsoluteFrame(idleFrame, *player->getLastFrame(), renderer.getOffset());
             return;
         }
         idleFrame = *frame;

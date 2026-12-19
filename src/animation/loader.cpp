@@ -5,6 +5,8 @@
 #include "animation/loader.h"
 #include <algorithm>
 #include "iostream"
+#include <glm/glm.hpp>
+
 
 AnimationFrame loadInitialIdleFrame()
 {
@@ -67,14 +69,15 @@ AnimationFrame loadInitialIdleFrame()
     return animationFrame;
 }
 
-AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const AnimationFrame& deltaFrame){
+AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const AnimationFrame& deltaFrame, const glm::vec3 offset){
     AnimationFrame absFrame;
     absFrame.nodes.reserve(idleFrame.nodes.size());
     for(int i = 0; i < idleFrame.nodes.size(); i++){
         NodePosition position;
-        position.x = idleFrame.nodes[i].x + deltaFrame.nodes[i].x;
-        position.y = idleFrame.nodes[i].y + deltaFrame.nodes[i].y;
-        position.z = idleFrame.nodes[i].z + deltaFrame.nodes[i].z;
+        position.x = idleFrame.nodes[i].x + deltaFrame.nodes[i].x - offset.x;
+        position.y = idleFrame.nodes[i].y + deltaFrame.nodes[i].y - offset.y;
+        position.z = idleFrame.nodes[i].z + deltaFrame.nodes[i].z - offset.z;
+        
         absFrame.nodes.push_back(position);
     }
     return absFrame;
