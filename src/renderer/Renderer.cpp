@@ -92,7 +92,15 @@ void Renderer::renderFrame(
     const AnimationFrame& idleFrame)
 {
     offset = glm::vec3(frame.nodes[18].x, frame.nodes[18].y, 0);
-    setCOMPosition(idleFrame.nodes[18].x + frame.nodes[18].x,idleFrame.nodes[18].y + frame.nodes[18].y, false);
+    setCOMPosition(frame.nodes[18].x,frame.nodes[18].y, false);
+    glm::vec2 absPos = getCOMPosition();
+    //    offset = glm::vec3(0.0f, 0.0f, 0.0f);
+    if(absPos.x > 771.517f || absPos.x < 136.331f){
+        actuallyMoved = true;
+    }
+    else {
+        actuallyMoved = false;
+    }
     capsuleShader.use();
     for (Capsule& capsule : capsules)
     {
@@ -112,9 +120,12 @@ void Renderer::renderFrame(
             idleFrame.nodes[it->second[1]];
 
         glm::vec3 p1(node1.x + deltaNode1.x, node1.y + deltaNode1.y, node1.z + deltaNode1.z);
-        p1 = p1 - offset;
         glm::vec3 p2(node2.x + deltaNode2.x, node2.y + deltaNode2.y, node2.z + deltaNode2.z);
-        p2 = p2 - offset;
+        if(absPos.x < 771.517f && absPos.x > 136.331f){
+            p1 = p1 - offset;
+            p2 = p2 - offset;
+        }
+        
 
         capsule.transformMesh(p1, p2);
         capsuleShader.setMat4("uModel", capsule.transform);

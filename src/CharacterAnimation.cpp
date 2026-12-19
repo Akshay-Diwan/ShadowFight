@@ -44,7 +44,9 @@ void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
         if(frame == nullptr){
             glm::vec3 offset = renderer.getOffset();   
             renderer.setCOMPosition(offset.x, offset.y, true);
-            idleFrame = createAbsoluteFrame(idleFrame, *player->getLastFrame(), renderer.getOffset());
+            if(renderer.actuallyMoved)
+                offset = glm::vec3(0,0,0);
+            idleFrame = createAbsoluteFrame(idleFrame, *player->getLastFrame(), offset);
             return;
         }
         idleFrame = *frame;

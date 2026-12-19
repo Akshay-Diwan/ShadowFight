@@ -31,7 +31,8 @@ public:
     );
     glm::vec3 getOffset();
     void (*setCOMPosition)(float, float, bool);
-    
+    glm::vec2 (*getCOMPosition)();
+    bool actuallyMoved = false;
 
     private:
     GLuint shaderProgram;

@@ -24,6 +24,9 @@ void setPlayer1Posititon(float x, float y, bool isOffset){
     }
     // std::cout << player1Position.x << std::endl;
 }
+glm::vec2 getPlayer1Position(){
+    return player1Position;
+}
 void setPlayer2Posititon(float x, float y){
     player2Position = glm::vec2(x, y);
 }
@@ -84,7 +87,7 @@ int main()
     defaultPosition = glm::vec2(playerAnimation.getIdle().nodes[18].x, playerAnimation.getIdle().nodes[18].y);
     PlayerState playerState(window, &player, &playerAnimation);
     playerAnimation.getRenderer()->setCOMPosition = setPlayer1Posititon;
-
+    playerAnimation.getRenderer()->getCOMPosition = getPlayer1Position;
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     while (!glfwWindowShouldClose(window))
     {

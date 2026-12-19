@@ -32,21 +32,21 @@ BackgroundRenderer::BackgroundRenderer()
         {0, 0},
         {2164, 720},
         1.0f,
-        1.5f
+        1.0f
     );
     addLayer(
         "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer3_bar_left.png",
         {103, 0},
         {103,720},
         1.0f,
-        1.5f
+        1.0f
     );
     addLayer(
         "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer3_floor.png",
         {170, 0},
         {2164,110},
         1.0f,
-        1.5f,
+        1.0f,
         true
     );
     
@@ -281,8 +281,9 @@ void BackgroundRenderer::render(glm::vec2 offset)
     {
         if (!layer.visible)
             continue;
-        float offsetX = std::min(188.058f, std::max(49.3146f, offset.x));
-        glm::vec2 renderedPosition = glm::vec2(layer.position.x - (offsetX * offsetX * (layer.parallaxFactor/100) + offsetX * layer.parallaxFactor), layer.position.y);
+        float offsetX = std::min(771.517f, std::max(136.331f, offset.x));
+        // float offsetX = offset.x;
+        glm::vec2 renderedPosition = glm::vec2(layer.position.x - (offsetX * layer.parallaxFactor), layer.position.y);
 
         glm::mat4 model(1.0f);
 
