@@ -2,12 +2,12 @@
 #include "CharacterState.h"
 #include "GLFW/glfw3.h"
 #include "CharacterAnimation.h"
-#include "animation/AnimationPlayer.h"
+#include "animation/AnimationManager.h"
 #include "stdio.h"
 #include "iostream"
 
 bool PlayerState::isAnimationFinished() const {
-    return player && !player->isPlaying();
+    return animationManager && !animationManager->isPlaying();
 }
 
 bool PlayerState::hasAttackKeyPress() const {
@@ -26,7 +26,7 @@ bool PlayerState::hasAnyActionKeyPress() const {
 }
 
 void PlayerState::stateHandler(bool isTransistion){
-        switch (currentState) {
+        switch (player.state) {
         case CharacterState::ATTACKING: handleAttacking(isTransistion); break;
         case CharacterState::IDLE: handleIdle(isTransistion); break;
         case CharacterState::BLOCK: handleBlock(isTransistion); break;
@@ -35,7 +35,7 @@ void PlayerState::stateHandler(bool isTransistion){
         case CharacterState::FALLEN: handleFallen(isTransistion); break;
         case CharacterState::KO: handleKO(isTransistion); break;
     } 
-    if (isAnimationFinished() && currentState != CharacterState::IDLE) {
+    if (isAnimationFinished() && player.state != CharacterState::IDLE) {
         // End checkpoint reached.
         characterAnimator->setIdleFrame(nullptr);
         if (hp == 0) {
@@ -46,13 +46,13 @@ void PlayerState::stateHandler(bool isTransistion){
     }
 }
 void PlayerState::transitionTo(CharacterState nextState) {
-    if (currentState == nextState) {
+    if (player.state == nextState) {
         // Self-loop transition (e.g. BEING_ATTACKED -> BEING_ATTACKED).
         // State machine can decide retrigger behavior; playback restart is intentionally not forced.
         stateHandler(false);
         return;
     }
-    currentState = nextState;
+    player.state = nextState;
     stateHandler(true);
 }
 

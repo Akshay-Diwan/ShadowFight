@@ -5,30 +5,11 @@
 #include "renderer/BackgroundRenderer.h"
 #include "CharacterAnimation.h"
 #include "PlayerState.h"
+#include "Game.h"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
 glViewport(0, 0, width, height);
-}
-glm::vec2 player1Position;
-glm::vec2 player1Offset = glm::vec2(0, 0);
-glm::vec2 player2Position;
-glm::vec2 player2Offset = glm::vec2(0, 0);
-glm::vec2 defaultPosition;
-void setPlayer1Posititon(float x, float y, bool isOffset){
-    if(isOffset){
-        player1Offset += glm::vec2(x, y);
-    }
-    else {
-        player1Position = player1Offset + glm::vec2(x - defaultPosition.x, y);
-    }
-    // std::cout << player1Position.x << std::endl;
-}
-glm::vec2 getPlayer1Position(){
-    return player1Position;
-}
-void setPlayer2Posititon(float x, float y){
-    player2Position = glm::vec2(x, y);
 }
 int main()
 {
@@ -82,12 +63,13 @@ int main()
 
     
     BackgroundRenderer bgRenderer;
-    AnimationPlayer player;
-    CharacterAnimation playerAnimation(window, &player);
-    defaultPosition = glm::vec2(playerAnimation.getIdle().nodes[18].x, playerAnimation.getIdle().nodes[18].y);
-    PlayerState playerState(window, &player, &playerAnimation);
-    playerAnimation.getRenderer()->setCOMPosition = setPlayer1Posititon;
-    playerAnimation.getRenderer()->getCOMPosition = getPlayer1Position;
+    Player player;
+    AnimationManager animationManager;
+    CharacterAnimation playerAnimation(window, &animationManager, player);
+    PlayerState playerState(window, &animationManager, &playerAnimation, player);
+    Game game(player);
+    // game.player1 = player;
+    Skeleton skeleton;
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     while (!glfwWindowShouldClose(window))
     {
@@ -96,8 +78,15 @@ int main()
             GL_DEPTH_BUFFER_BIT
         );
         playerState.updateState();
-        bgRenderer.render(player1Position);
         playerAnimation.updateFrame();
+        game.calculateAlpha();
+        bgRenderer.render(glm::vec2(player.playerPosition.absPosition,0));
+        playerAnimation.getRenderer()->renderFrame(
+            player.currentRelFrame,
+            skeleton,
+            player.idleFrame,
+            player.alphaM
+        );
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

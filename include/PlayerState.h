@@ -2,15 +2,15 @@
 #include "CharacterState.h"
 #include "glad/gl.h"
 #include "GLFW/glfw3.h"
-#include "animation/AnimationPlayer.h"
+#include "animation/AnimationManager.h"
 #include "CharacterAnimation.h"
+#include "Player.h"
 
 class PlayerState{
     public:
-    PlayerState(GLFWwindow* window, AnimationPlayer* player, CharacterAnimation* characterAnimator);
+    PlayerState(GLFWwindow* window, AnimationManager* animationManager, CharacterAnimation* characterAnimator, Player& player);
     void updateState();
-    CharacterAnimation* getAnimator() const;
-
+    
     private:
     // State transition handlers (state machine logic).
     void handleIdle(bool isTransistion);
@@ -29,9 +29,9 @@ class PlayerState{
     bool hasMoveKeyPress() const;
     bool hasAnyActionKeyPress() const;
 
-    AnimationPlayer* player = nullptr;
+    AnimationManager* animationManager = nullptr;
     CharacterAnimation* characterAnimator = nullptr;
-    CharacterState currentState{CharacterState::IDLE};
+    Player& player;
     GLFWwindow* window = nullptr;
 
     // Conditions evaluated by the state machine.

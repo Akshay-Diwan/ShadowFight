@@ -1,14 +1,14 @@
-// AnimationPlayer.h
+// AnimationManager.h
 
 #pragma once
 
 #include "animation/Animation.h"
 
-class AnimationPlayer
+class AnimationManager
 {
 public:
 
-    AnimationPlayer();
+    AnimationManager();
 
     void setAnimation(const Animation* animation);
 

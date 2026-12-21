@@ -1,9 +1,9 @@
-// AnimationPlayer.cpp
+// AnimationManager.cpp
 
-#include "animation/AnimationPlayer.h"
+#include "animation/AnimationManager.h"
 
 
-AnimationPlayer::AnimationPlayer()
+AnimationManager::AnimationManager()
     : animation(nullptr),
       currentFrame(0),
       frameTimer(0.0f),
@@ -13,7 +13,7 @@ AnimationPlayer::AnimationPlayer()
 }
 
 
-void AnimationPlayer::setAnimation(
+void AnimationManager::setAnimation(
     const Animation* anim)
 {
     animation = anim;
@@ -23,24 +23,24 @@ void AnimationPlayer::setAnimation(
 }
 
 
-void AnimationPlayer::play()
+void AnimationManager::play()
 {
     playing = true;
 }
 
-void AnimationPlayer::stop()
+void AnimationManager::stop()
 {
     playing = false;
 
     currentFrame = 0;
     frameTimer = 0.0f;
 }
-bool AnimationPlayer::isPlaying(){
+bool AnimationManager::isPlaying(){
     return playing;
 }
 
 
-void AnimationPlayer::update(float deltaTime)
+void AnimationManager::update(float deltaTime)
 {
     if (!playing)
         return;
@@ -72,7 +72,7 @@ void AnimationPlayer::update(float deltaTime)
 
 
 const AnimationFrame*
-AnimationPlayer::getCurrentFrame() const
+AnimationManager::getCurrentFrame() const
 {
     if (animation == nullptr)
         return nullptr;
@@ -84,7 +84,7 @@ AnimationPlayer::getCurrentFrame() const
 }
 
 const AnimationFrame*
-AnimationPlayer::getLastFrame() const 
+AnimationManager::getLastFrame() const 
 {
     return &animation->frames[animation->frameCount - 1];
 }

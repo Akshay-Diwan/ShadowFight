@@ -5,35 +5,36 @@
 #include "AnimationState.h"
 #include "map"
 #include "animation/Animation.h"
-#include  "animation/AnimationPlayer.h"
+#include  "animation/AnimationManager.h"
 #include "renderer/Skeletion.h"
 #include "renderer/Renderer.h"
 #include "GLFW/glfw3.h"
 #include <map>
-
+#include "Player.h"
+/*
+ Responsible for animation Management and updating frame
+*/
 class CharacterAnimation {
 public:
-    CharacterAnimation(GLFWwindow* window, AnimationPlayer* player);
+    CharacterAnimation(GLFWwindow* window, AnimationManager* animationManager, Player& player);
 
     void updateFrame();
     void setIdleFrame(const AnimationFrame* frame);
     void setAnimation(AnimationState state);
     AnimationFrame getIdle();
-    void bindState(CharacterState* sharedState);
     Renderer* getRenderer();
 
 private:
     void handleIDLE();
     void handleACTIVE();
-
+    void updateAbsPosition();
     GLFWwindow* window;
 
     std::map<AnimationState, Animation> animationMap;
-    AnimationPlayer* player;
+    AnimationManager* animationManager;
 
     AnimationFrame idleFrame;
     Skeleton skeleton;
     Renderer renderer;
-
-    CharacterState* state = nullptr;
+    Player& player;
 };

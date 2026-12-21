@@ -26,6 +26,7 @@ add_executable(ShadowFight
     src/PlayerState.cpp
     src/PlayerStateHandlers.cpp
     src/CharacterAnimation.cpp
+    src/Game.cpp
     ${ANIMATION_SOURCES}
     ${RENDERER_SOURCES}
 )

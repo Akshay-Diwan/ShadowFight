@@ -83,24 +83,18 @@ void Renderer::initialRender(
         capsule.initializeBuffers();
     }
 }
-glm::vec3 Renderer::getOffset(){
-    return offset;
-}
+
 void Renderer::renderFrame(
     const AnimationFrame& frame,
     const Skeleton& skeleton,
-    const AnimationFrame& idleFrame)
+    const AnimationFrame& idleFrame,
+    const float alphaM
+)
 {
-    offset = glm::vec3(frame.nodes[18].x, frame.nodes[18].y, 0);
-    setCOMPosition(frame.nodes[18].x,frame.nodes[18].y, false);
-    glm::vec2 absPos = getCOMPosition();
-    //    offset = glm::vec3(0.0f, 0.0f, 0.0f);
-    if(absPos.x > 771.517f || absPos.x < 136.331f){
-        actuallyMoved = true;
-    }
-    else {
-        actuallyMoved = false;
-    }
+    // cout << ""
+    if(frame.nodes.size() < 18) return;
+    float offsetX = frame.nodes[18].x;
+    glm::vec3 offset = glm::vec3(offsetX * (1 - alphaM), 0.0f, 0.0f);
     capsuleShader.use();
     for (Capsule& capsule : capsules)
     {
@@ -121,10 +115,9 @@ void Renderer::renderFrame(
 
         glm::vec3 p1(node1.x + deltaNode1.x, node1.y + deltaNode1.y, node1.z + deltaNode1.z);
         glm::vec3 p2(node2.x + deltaNode2.x, node2.y + deltaNode2.y, node2.z + deltaNode2.z);
-        if(absPos.x < 771.517f && absPos.x > 136.331f){
-            p1 = p1 - offset;
-            p2 = p2 - offset;
-        }
+        p1 = p1 - offset;
+        p2 = p2 - offset;
+        
         
 
         capsule.transformMesh(p1, p2);

@@ -256,7 +256,7 @@ void BackgroundRenderer::addLayer(
 
 void BackgroundRenderer::render(glm::vec2 offset)
 {
-    std::cout << offset.x << std::endl;
+    // std::cout << offset.x << std::endl;
     bgShader.use();
     glEnable(GL_BLEND);
     glBlendFunc(
