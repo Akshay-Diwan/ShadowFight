@@ -68,15 +68,15 @@ int main()
     AnimationManager animationManager1;
     CharacterAnimation playerAnimation1(window, &animationManager1, player1);
     PlayerState playerState1(window, &animationManager1, &playerAnimation1, player1);
-    // Player player2;
-    // player2.towardsRight = false;
-    // player2.capsules = capsules;
-    // AnimationManager animationManager2;
-    // CharacterAnimation playerAnimation2(window, &animationManager2, player2);
-    // PlayerState playerState2(window, &animationManager2, &playerAnimation2, player2);
+    Player player2;
+    player2.towardsRight = true;
+    player2.capsules = capsules;
+    AnimationManager animationManager2;
+    CharacterAnimation playerAnimation2(window, &animationManager2, player2);
+    PlayerState playerState2(window, &animationManager2, &playerAnimation2, player2);
 
     
-    Game game(player1, player1);
+    Game game(player1, player2);
     // game.player1 = player;
     Skeleton skeleton;
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
@@ -87,12 +87,12 @@ int main()
             GL_DEPTH_BUFFER_BIT
         );
         playerState1.updateState();
-        // playerState2.updateState();
+        playerState2.updateState();
         playerAnimation1.updateFrame();
-        // playerAnimation2.updateFrame();
+        playerAnimation2.updateFrame();
         game.calculateAlpha();
-        std::cout << player1.playerPosition.absPosition << std::endl;
-        std::cout << "Z : " <<  player1.idleFrame.nodes[18].z << std::endl;
+        // std::cout << player1.playerPosition.absPosition << std::endl;
+        // std::cout << "Z : " <<  player1.idleFrame.nodes[18].z << std::endl;
         bgRenderer.render(player1.playerPosition.delta, 1.0f - player1.alphaM);
         
         playerAnimation1.getRenderer()->renderFrame(
@@ -102,13 +102,13 @@ int main()
             player1.alphaM,
             player1.capsules
         );
-        // playerAnimation2.getRenderer()->renderFrame(
-        //     player2.currentRelFrame,
-        //     skeleton,
-        //     player2.idleFrame,
-        //     player2.alphaM,
-        //     player2.capsules
-        // );
+        playerAnimation2.getRenderer()->renderFrame(
+            player2.currentRelFrame,
+            skeleton,
+            player2.idleFrame,
+            player2.alphaM,
+            player2.capsules
+        );
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

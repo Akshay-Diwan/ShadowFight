@@ -20,20 +20,20 @@ public:
     bool initialize(
         const AnimationFrame& frame,
         const Skeleton& skeleton,
-        std::vector<Capsule> capsules
+        std::vector<Capsule>& capsules
     );
     void renderFrame(
         const AnimationFrame& frame,
         const Skeleton& skeleton,
         const AnimationFrame& idleFrame,
         const float alphaM,
-        std::vector<Capsule> capsules
+        std::vector<Capsule>& capsules
         // glm::vec3 offset = glm::vec3(0.0f,0.0f,0.0f)
     );
     void initialRender(
         const AnimationFrame& idleFrame,
         const Skeleton& skeleton,
-        std::vector<Capsule> capsules
+        std::vector<Capsule>& capsules
     );
 
     private:
