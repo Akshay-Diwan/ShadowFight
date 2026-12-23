@@ -9,22 +9,22 @@ window(window),
 animationManager(animationManager),
 player(player)
 {
-    player.idleFrame = loadInitialIdleFrame();
-    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", player.idleFrame);
+    player.idleFrame = loadInitialIdleFrame(player.towardsRight);
+    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", player.idleFrame, player.towardsRight);
     animationMap[AnimationState::KICK] = kickAnimation;
-    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/punch.bin", player.idleFrame);
+    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/punch.bin", player.idleFrame, player.towardsRight);
     animationMap[AnimationState::DOUBLE_PUNCH] = punchAnimation;
-    Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", player.idleFrame);
+    Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", player.idleFrame, player.towardsRight);
     animationMap[AnimationState::DOUGH] = doughAnimation;
-    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", player.idleFrame);
+    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", player.idleFrame, player.towardsRight);
     animationMap[AnimationState::MOVE_BACK] = moveBackAnimation;
-    Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", player.idleFrame);
+    Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", player.idleFrame, player.towardsRight);
     animationMap[AnimationState::MOVE_FRONT] = moveFrontAnimation;
-    Animation JumpAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/jump.bin", player.idleFrame);
+    Animation JumpAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/jump.bin", player.idleFrame, player.towardsRight);
     animationMap[AnimationState::JUMP] = JumpAnimation;
-    Animation frontFlipAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_roll.bin", player.idleFrame);
+    Animation frontFlipAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_roll.bin", player.idleFrame, player.towardsRight);
     animationMap[AnimationState::FRONT_ROLL] = frontFlipAnimation;
-    Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame);
+    Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame, player.towardsRight);
     animationMap[AnimationState::FRONT_FLIP] = frontRollAnimation;
     idleRelFrame = kickAnimation.frames[0];
     player.currentRelFrame = kickAnimation.frames[0];
@@ -33,7 +33,7 @@ player(player)
           << std::endl;
           
     std::cout << skeleton.bones.size() << std::endl;
-    if (!renderer.initialize(player.idleFrame, skeleton))
+    if (!renderer.initialize(player.idleFrame, skeleton, player.capsules))
     {
         std::cerr << "Renderer initialization failed\n";
     }
@@ -41,22 +41,22 @@ player(player)
 void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
         if(frame == nullptr){
             float offset = (player.currentRelFrame).nodes[18].x * (1 - player.alphaM);
-            if(player.playerPosition.absPosition >= 958.721 || player.playerPosition.absPosition <= -302.435){
-                if(player.playerPosition.absPosition >= 958.721) {
-                    offset = player.currentRelFrame.nodes[18].x - (958.721 - player.playerPosition.rootOffset);
-                    player.playerPosition.rootOffset = 958.721;
-                    player.playerPosition.absPosition = 958.721;
-                }
-                else {
-                    std::cout << "Limit set " << std::endl;
-                    offset = player.currentRelFrame.nodes[18].x - (-302.435 - player.playerPosition.rootOffset);
-                    player.playerPosition.rootOffset = -302.435;
-                    player.playerPosition.absPosition = -302.435;
-                }
-            }
-            else{
+            // if(player.playerPosition.absPosition >= 958.721 || player.playerPosition.absPosition <= -302.435){
+            //     if(player.playerPosition.absPosition >= 958.721) {
+            //         offset = player.currentRelFrame.nodes[18].x - (958.721 - player.playerPosition.rootOffset);
+            //         player.playerPosition.rootOffset = 958.721;
+            //         player.playerPosition.absPosition = 958.721;
+            //     }
+            //     else {
+            //         std::cout << "Limit set " << std::endl;
+            //         offset = player.currentRelFrame.nodes[18].x - (-302.435 - player.playerPosition.rootOffset);
+            //         player.playerPosition.rootOffset = -302.435;
+            //         player.playerPosition.absPosition = -302.435;
+            //     }
+            // }
+            // else{
                 player.playerPosition.rootOffset += player.currentRelFrame.nodes[18].x;
-            }  
+            // }  
             // std::cout << "AlphaM" << player.alphaM << std::endl;
             player.idleFrame = createAbsoluteFrame(player.idleFrame, player.currentRelFrame, glm::vec3(offset, 0, 0));
             auto it = animationMap.find(AnimationState::KICK);

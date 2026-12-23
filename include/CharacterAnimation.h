@@ -27,7 +27,6 @@ public:
 private:
     void handleIDLE();
     void handleACTIVE();
-    void updateAbsPosition();
     GLFWwindow* window;
 
     std::map<AnimationState, Animation> animationMap;

@@ -5,7 +5,6 @@
 #include "renderer/Renderer.h"
 #include "renderer/Shader.h"
 #include <iostream>
-#include "renderer/Figure.h"
 #include <memory>
 
 Renderer::Renderer()
@@ -20,23 +19,20 @@ Renderer::~Renderer()
 {
 }
 
-bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skeleton)
+bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skeleton, std::vector<Capsule> capsules)
 {
     capsuleShader.use();
     glm::vec3 cameraPos(
-         280.0f, -900.0f, 280.0f
-     );
-     glm::vec3 target(
-         280.0f,
-         -70.0f,
-         280.0f
-     );
-     glm::vec3 up(
-         0.0f,
-         0.0f,
-         1.0f
-     );
+        280.0f, -70.0f, 1000.0f
+    );
 
+    glm::vec3 target(
+        280.0f, -70.0f, 280.0f
+    );
+
+    glm::vec3 up(
+        0.0f, 1.0f, 0.0f
+    );
     glm::mat4 view = glm::lookAt(
         cameraPos,
         target,
@@ -49,8 +45,8 @@ bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skele
     glm::mat4 projection = glm::ortho(
         -width / 2.0f,
          width / 2.0f,
-        -height / 2.0f - 100.0f,
-         height / 2.0f - 100.0f,
+        -height / 2.0f ,
+         height / 2.0f,
         0.1f,
         2000.0f
     );
@@ -59,12 +55,13 @@ bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skele
     capsuleShader.setMat4("uView", view);
     capsuleShader.setMat4("uProjection", projection);
     capsuleShader.setMat4("uModel", model);
-    initialRender(idleFrame, skeleton);
+    initialRender(idleFrame, skeleton, capsules);
     return true;
 }
 void Renderer::initialRender(
     const AnimationFrame& idleFrame,
-     const Skeleton& skeleton
+    const Skeleton& skeleton,
+    std::vector<Capsule> capsules
 ){
     capsuleShader.use();
     for(Capsule& capsule: capsules){
@@ -88,7 +85,8 @@ void Renderer::renderFrame(
     const AnimationFrame& frame,
     const Skeleton& skeleton,
     const AnimationFrame& idleFrame,
-    const float alphaM
+    const float alphaM,
+    std::vector<Capsule> capsules
 )
 {
     // cout << ""

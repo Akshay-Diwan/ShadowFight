@@ -8,8 +8,10 @@
 #include <glm/glm.hpp>
 
 
-AnimationFrame loadInitialIdleFrame()
+AnimationFrame loadInitialIdleFrame(bool towardsRight)
 {
+    int directionMultiplier = (towardsRight?1:-1);
+
     std::ifstream file(
         "C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin",
         std::ios::binary
@@ -59,9 +61,9 @@ AnimationFrame loadInitialIdleFrame()
             );
 
         NodePosition position;
-        position.x = x;
-        position.y = -(binZ);
-        position.z = binY;
+        position.x = x * directionMultiplier;
+        position.y = -(binZ) * directionMultiplier;
+        position.z = binY ;
 
         animationFrame.nodes.push_back(position);
     }
@@ -82,8 +84,10 @@ AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const Animat
     }
     return absFrame;
 }
-Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame)
+Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame, bool towardsRight)
 {
+    int directionMultiplier = (towardsRight?1:-1);
+    
     std::ifstream file(filename, std::ios::binary);
 
     if (!file)
@@ -152,9 +156,9 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             // Convert back to Blender coordinates:
             // x, y, z
 
-            position.x = x - idleFrame.nodes[node].x;
-            position.y = ((-binZ)) - idleFrame.nodes[node].y;
-            position.z = binY - idleFrame.nodes[node].z;
+            position.x = ((x * directionMultiplier) - idleFrame.nodes[node].x) ;
+            position.y = ((-binZ) *  directionMultiplier) - idleFrame.nodes[node].y;
+            position.z = (binY - idleFrame.nodes[node].z);
             // if(node == 18){
             //     std::cout << filename << " X: " << position.x << std::endl;
             // }
