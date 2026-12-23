@@ -254,9 +254,9 @@ void BackgroundRenderer::addLayer(
 }
 
 
-void BackgroundRenderer::render(glm::vec2 offset)
-{
-    // std::cout << offset.x << std::endl;
+void BackgroundRenderer::render(float delta, float alphaB)
+{ 
+    // std::cout << offset << std::endl;
     bgShader.use();
     glEnable(GL_BLEND);
     glBlendFunc(
@@ -281,7 +281,8 @@ void BackgroundRenderer::render(glm::vec2 offset)
     {
         if (!layer.visible)
             continue;
-        float offsetX = std::min(771.517f, std::max(136.331f, offset.x));
+        // float offsetX = std::min(771.517f, std::max(136.331f, offset));
+        offsetX += (alphaB * delta);
         // float offsetX = offset.x;
         glm::vec2 renderedPosition = glm::vec2(layer.position.x - (offsetX * layer.parallaxFactor), layer.position.y);
 

@@ -80,7 +80,9 @@ int main()
         playerState.updateState();
         playerAnimation.updateFrame();
         game.calculateAlpha();
-        bgRenderer.render(glm::vec2(player.playerPosition.absPosition,0));
+        std::cout << player.playerPosition.absPosition << std::endl;
+        bgRenderer.render(player.playerPosition.delta, 1.0f - player.alphaM);
+        
         playerAnimation.getRenderer()->renderFrame(
             player.currentRelFrame,
             skeleton,

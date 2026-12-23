@@ -5,5 +5,6 @@ class Game{
         Game(Player& player1);
         Player& player1;
         Player& player2;
+        float backgroundOffsetX = 0;
         void calculateAlpha();
 };

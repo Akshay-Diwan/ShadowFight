@@ -34,6 +34,7 @@ private:
     AnimationManager* animationManager;
 
     AnimationFrame idleFrame;
+    AnimationFrame idleRelFrame;
     Skeleton skeleton;
     Renderer renderer;
     Player& player;

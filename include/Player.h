@@ -9,5 +9,5 @@ class Player{
     AnimationFrame idleFrame;
     float alphaM = 0.0f;
     CharacterState state = CharacterState::IDLE;
-    int hp = 100;
+    int hp = 100; 
 };

@@ -22,15 +22,6 @@ struct BackgroundLayer
 
 class BackgroundRenderer
 {
-private:
-    GLuint VAO = 0;
-    GLuint VBO = 0;
-    GLuint repVAO = 0;
-    GLuint repVBO = 0;
-    GLuint repEBO = 0;
-    float offsetX = 0;
-    std::vector<BackgroundLayer> layers;
-
 public:
     BackgroundRenderer();
 
@@ -44,9 +35,16 @@ public:
         float parallaxFactor = 0.0f,
         bool repeat = false
     );
-    void render(glm::vec2 offset);
+    void render(float delta, float alphaB);
 
 private:
+    GLuint VAO = 0;
+    GLuint VBO = 0;
+    GLuint repVAO = 0;
+    GLuint repVBO = 0;
+    GLuint repEBO = 0;
+    float offsetX = 100;
+    std::vector<BackgroundLayer> layers;
     glm::mat4 projection;
     Shader bgShader;
     GLuint loadTexture(const std::string& path, bool repeat = false);

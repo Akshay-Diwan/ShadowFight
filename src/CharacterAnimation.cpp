@@ -26,6 +26,7 @@ player(player)
     animationMap[AnimationState::FRONT_ROLL] = frontFlipAnimation;
     Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame);
     animationMap[AnimationState::FRONT_FLIP] = frontRollAnimation;
+    idleRelFrame = kickAnimation.frames[0];
     player.currentRelFrame = kickAnimation.frames[0];
      std::cout << "Idle nodes: "
           << player.idleFrame.nodes.size()
@@ -39,9 +40,25 @@ player(player)
 };
 void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
         if(frame == nullptr){
-            player.playerPosition.rootOffset += player.currentRelFrame.nodes[18].x;
-            std::cout << "AlphaM" << player.alphaM << std::endl;
-            player.idleFrame = createAbsoluteFrame(player.idleFrame, player.currentRelFrame, glm::vec3((player.currentRelFrame).nodes[18].x * (1 - player.alphaM), 0, 0));
+            float offset = (player.currentRelFrame).nodes[18].x * (1 - player.alphaM);
+            if(player.playerPosition.absPosition >= 958.721 || player.playerPosition.absPosition <= -302.435){
+                if(player.playerPosition.absPosition >= 958.721) {
+                    offset = player.currentRelFrame.nodes[18].x - (958.721 - player.playerPosition.rootOffset);
+                    player.playerPosition.rootOffset = 958.721;
+                    player.playerPosition.absPosition = 958.721;
+                }
+                else {
+                    std::cout << "Limit set " << std::endl;
+                    offset = player.currentRelFrame.nodes[18].x - (-302.435 - player.playerPosition.rootOffset);
+                    player.playerPosition.rootOffset = -302.435;
+                    player.playerPosition.absPosition = -302.435;
+                }
+            }
+            else{
+                player.playerPosition.rootOffset += player.currentRelFrame.nodes[18].x;
+            }  
+            // std::cout << "AlphaM" << player.alphaM << std::endl;
+            player.idleFrame = createAbsoluteFrame(player.idleFrame, player.currentRelFrame, glm::vec3(offset, 0, 0));
             auto it = animationMap.find(AnimationState::KICK);
             player.currentRelFrame = (it != animationMap.end() && !it->second.frames.empty())
             ? it->second.frames[0]
@@ -72,12 +89,12 @@ void CharacterAnimation::setAnimation(AnimationState newState)
 
 void CharacterAnimation::updateFrame()
 {
-    if (player.state == CharacterState::IDLE) {
-        handleIDLE();
-    }
-    else {
+    // if (player.state == CharacterState::IDLE) {
+    //     handleIDLE();
+    // }
+    // else {
         handleACTIVE();
-    }
+    // }
 }
 
 void CharacterAnimation::handleIDLE(){
@@ -97,7 +114,15 @@ void CharacterAnimation::handleIDLE(){
 }
 void CharacterAnimation::handleACTIVE(){
     animationManager->update(1.0f / 60.0f);
-    player.currentRelFrame = *animationManager->getCurrentFrame();
+    if (player.state != CharacterState::IDLE){
+        AnimationFrame currentRelFrame = *animationManager->getCurrentFrame();
+        player.playerPosition.delta = currentRelFrame.nodes[18].x - player.currentRelFrame.nodes[18].x;
+        player.currentRelFrame = currentRelFrame;
+    }
+    else {
+        player.playerPosition.delta = 0;
+        player.currentRelFrame = idleRelFrame;
+    }
     player.playerPosition.absPosition = player.playerPosition.rootOffset + player.currentRelFrame.nodes[18].x;
         // glm::vec3 offset = glm::vec3(,0.0f, 0.0f);
     
