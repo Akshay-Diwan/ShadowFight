@@ -7,7 +7,7 @@
 #include "iostream"
 #include <glm/glm.hpp>
 
-
+float yBias = 65.0f;
 AnimationFrame loadInitialIdleFrame(bool towardsRight)
 {
     int directionMultiplier = (towardsRight?1:-1);
@@ -62,7 +62,7 @@ AnimationFrame loadInitialIdleFrame(bool towardsRight)
 
         NodePosition position;
         position.x = x * directionMultiplier;
-        position.y = -(binZ) * directionMultiplier;
+        position.y = (-(binZ) + yBias) * directionMultiplier;
         position.z = binY ;
 
         animationFrame.nodes.push_back(position);
@@ -157,7 +157,7 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             // x, y, z
 
             position.x = ((x * directionMultiplier) - idleFrame.nodes[node].x) ;
-            position.y = ((-binZ) *  directionMultiplier) - idleFrame.nodes[node].y;
+            position.y = ((-binZ + yBias) *  directionMultiplier) - idleFrame.nodes[node].y;
             position.z = (binY - idleFrame.nodes[node].z);
             // if(node == 18){
             //     std::cout << filename << " X: " << position.x << std::endl;

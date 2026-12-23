@@ -24,41 +24,20 @@ bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skele
     capsuleShader.use();
     glm::vec3 center(0.0f, 0.0f, 115.0f);
 
-glm::vec3 cameraPos(
-    center.x,
-    center.y - 900.0f,
-    center.z
-);
+    glm::vec3 cameraPos(0.0f, 0.0f, 900.0f);
+glm::vec3 target(0.0f, 0.0f, 0.0f);
+glm::vec3 up(0.0f, 1.0f, 0.0f);
 
-glm::vec3 target(
-    center.x,
-    center.y,
-    center.z
-);
-
-glm::vec3 up(
-    0.0f,
-    0.0f,
-    1.0f
-);
-
-glm::mat4 view = glm::lookAt(
-    cameraPos,
-    target,
-    up
-);
+glm::mat4 view = glm::lookAt(cameraPos, target, up);
 
 float aspect = 1280.0f / 720.0f;
 float halfWidth = 450.0f;
-float halfHeight = halfWidth / aspect;   // ≈ 253.125
+float halfHeight = halfWidth / aspect;   // 253.125
 
 glm::mat4 projection = glm::ortho(
-    center.x - halfWidth,
-    center.x + halfWidth,
-    center.z - halfHeight,
-    center.z + halfHeight,
-    0.1f,
-    2000.0f
+    -halfWidth, halfWidth,
+    -halfHeight, halfHeight,
+     0.1f, 2000.0f
 );
 
 glm::mat4 model = glm::mat4(1.0f);
