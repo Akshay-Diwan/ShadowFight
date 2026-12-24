@@ -100,14 +100,16 @@ int main()
             skeleton,
             player1.idleFrame,
             player1.alphaM,
-            player1.capsules
+            player1.capsules,
+            player1.towardsRight != player1.facingScreen
         );
         playerAnimation2.getRenderer()->renderFrame(
             player2.currentRelFrame,
             skeleton,
             player2.idleFrame,
             player2.alphaM,
-            player2.capsules
+            player2.capsules,
+            player2.towardsRight != player2.facingScreen
         );
         glfwSwapBuffers(window);
         glfwPollEvents();

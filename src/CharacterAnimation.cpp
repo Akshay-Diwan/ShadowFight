@@ -9,22 +9,22 @@ window(window),
 animationManager(animationManager),
 player(player)
 {
-    player.idleFrame = loadInitialIdleFrame(player.towardsRight);
-    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", player.idleFrame, player.towardsRight);
+    player.idleFrame = loadInitialIdleFrame(player.towardsRight, player.facingScreen);
+    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", player.idleFrame, player.towardsRight, player.facingScreen);
     animationMap[AnimationState::KICK] = kickAnimation;
-    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/punch.bin", player.idleFrame, player.towardsRight);
+    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/punch.bin", player.idleFrame, player.towardsRight, player.facingScreen);
     animationMap[AnimationState::DOUBLE_PUNCH] = punchAnimation;
-    Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", player.idleFrame, player.towardsRight);
+    Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", player.idleFrame, player.towardsRight, player.facingScreen);
     animationMap[AnimationState::DOUGH] = doughAnimation;
-    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", player.idleFrame, player.towardsRight);
+    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", player.idleFrame, player.towardsRight, player.facingScreen);
     animationMap[AnimationState::MOVE_BACK] = moveBackAnimation;
-    Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", player.idleFrame, player.towardsRight);
+    Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", player.idleFrame, player.towardsRight, player.facingScreen);
     animationMap[AnimationState::MOVE_FRONT] = moveFrontAnimation;
-    Animation JumpAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/jump.bin", player.idleFrame, player.towardsRight);
+    Animation JumpAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/jump.bin", player.idleFrame, player.towardsRight, player.facingScreen);
     animationMap[AnimationState::JUMP] = JumpAnimation;
-    Animation frontFlipAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_roll.bin", player.idleFrame, player.towardsRight);
+    Animation frontFlipAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_roll.bin", player.idleFrame, player.towardsRight, player.facingScreen);
     animationMap[AnimationState::FRONT_ROLL] = frontFlipAnimation;
-    Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame, player.towardsRight);
+    Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame, player.towardsRight, player.facingScreen);
     animationMap[AnimationState::FRONT_FLIP] = frontRollAnimation;
     idleRelFrame = kickAnimation.frames[0];
     player.currentRelFrame = kickAnimation.frames[0];
@@ -33,7 +33,7 @@ player(player)
           << std::endl;
           
     std::cout << skeleton.bones.size() << std::endl;
-    if (!renderer.initialize(player.idleFrame, skeleton, player.capsules))
+    if (!renderer.initialize(player.idleFrame, skeleton, player.capsules, player.facingScreen != player.towardsRight))
     {
         std::cerr << "Renderer initialization failed\n";
     }

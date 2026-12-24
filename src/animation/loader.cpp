@@ -8,9 +8,10 @@
 #include <glm/glm.hpp>
 
 float yBias = 65.0f;
-AnimationFrame loadInitialIdleFrame(bool towardsRight)
+AnimationFrame loadInitialIdleFrame(bool towardsRight, bool facingScreen)
 {
-    int directionMultiplier = (towardsRight?1:-1);
+    int XdirectionMultiplier = (towardsRight?1:-1);
+    int YdirectionMultiplier = (facingScreen?1:-1);
 
     std::ifstream file(
         "C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin",
@@ -61,8 +62,8 @@ AnimationFrame loadInitialIdleFrame(bool towardsRight)
             );
 
         NodePosition position;
-        position.x = x * directionMultiplier;
-        position.y = (-(binZ) + yBias) * directionMultiplier;
+        position.x = x * XdirectionMultiplier;
+        position.y = (-(binZ) + yBias) * YdirectionMultiplier;
         position.z = binY ;
 
         animationFrame.nodes.push_back(position);
@@ -84,9 +85,10 @@ AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const Animat
     }
     return absFrame;
 }
-Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame, bool towardsRight)
+Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame, bool towardsRight, bool facingScreen)
 {
-    int directionMultiplier = (towardsRight?1:-1);
+    int XdirectionMultiplier = (towardsRight?1:-1);
+    int YdirectionMultiplier = (facingScreen?1:-1);
     
     std::ifstream file(filename, std::ios::binary);
 
@@ -156,8 +158,8 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             // Convert back to Blender coordinates:
             // x, y, z
 
-            position.x = ((x * directionMultiplier) - idleFrame.nodes[node].x) ;
-            position.y = ((-binZ + yBias) *  directionMultiplier) - idleFrame.nodes[node].y;
+            position.x = ((x * XdirectionMultiplier) - idleFrame.nodes[node].x) ;
+            position.y = ((-binZ + yBias) *  YdirectionMultiplier) - idleFrame.nodes[node].y;
             position.z = (binY - idleFrame.nodes[node].z);
             // if(node == 18){
             //     std::cout << filename << " X: " << position.x << std::endl;

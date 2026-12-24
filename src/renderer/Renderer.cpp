@@ -19,7 +19,7 @@ Renderer::~Renderer()
 {
 }
 
-bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skeleton, std::vector<Capsule>& capsules)
+bool Renderer::initialize(const AnimationFrame& idleFrame, const Skeleton& skeleton, std::vector<Capsule>& capsules, bool swap)
 {
     capsuleShader.use();
     glm::vec3 center(0.0f, 0.0f, 115.0f);
@@ -45,16 +45,22 @@ glm::mat4 model = glm::mat4(1.0f);
     capsuleShader.setMat4("uView", view);
     capsuleShader.setMat4("uProjection", projection);
     capsuleShader.setMat4("uModel", model);
-    initialRender(idleFrame, skeleton, capsules);
+    initialRender(idleFrame, skeleton, capsules, swap);
     return true;
 }
 void Renderer::initialRender(
     const AnimationFrame& idleFrame,
     const Skeleton& skeleton,
-    std::vector<Capsule>& capsules
+    std::vector<Capsule>& capsules,
+    bool swap
 ){
     capsuleShader.use();
     for(Capsule& capsule: capsules){
+        std::string edgeName = capsule.edgeName;
+        if(swap){
+            if(edgeName.ends_with("_1")) edgeName.replace(edgeName.size() - 1, 1, "2");
+            else if(edgeName.ends_with("_2")) edgeName.replace(edgeName.size() - 1, 1, "1");
+        }
         auto it = skeleton.bones.find(capsule.edgeName);
         
         if(it == skeleton.bones.end()) continue;
@@ -76,7 +82,8 @@ void Renderer::renderFrame(
     const Skeleton& skeleton,
     const AnimationFrame& idleFrame,
     const float alphaM,
-    std::vector<Capsule>& capsules
+    std::vector<Capsule>& capsules, 
+    bool swap
 )
 {
     // cout << ""
@@ -86,7 +93,12 @@ void Renderer::renderFrame(
     capsuleShader.use();
     for (Capsule& capsule : capsules)
     {
-        auto it = skeleton.bones.find(capsule.edgeName);
+        std::string edgeName = capsule.edgeName;
+        if(swap){
+            if(edgeName.ends_with("_1")) edgeName.replace(edgeName.size() - 1, 1, "2");
+            else if(edgeName.ends_with("_2")) edgeName.replace(edgeName.size() - 1, 1, "1");
+        }
+        auto it = skeleton.bones.find(edgeName);
         if (it == skeleton.bones.end()){
             continue;
         }
