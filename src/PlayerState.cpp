@@ -14,12 +14,13 @@
      this->characterAnimator = characterAnimator;
  }
  
-void PlayerState::updateState() {
+void PlayerState::updateState(bool needsDirectionChange) {
     // State-transition system
     if (player.state == CharacterState::IDLE) {
         if (hp == 0){ transitionTo(CharacterState::KO); }
         else if (isAttacked){ transitionTo(CharacterState::BLOCK); }
         else if (hasAttackKeyPress()) { transitionTo(CharacterState::ATTACKING); }
+        else if (needsDirectionChange){transitionTo(CharacterState::CHANGING_DIRECTION);}
         else if (hasMoveKeyPress()) { transitionTo(CharacterState::MOVING);}
     }  
     else if (player.state == CharacterState::BLOCK) {

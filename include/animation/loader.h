@@ -5,5 +5,5 @@
 #include <string>
 
 AnimationFrame loadInitialIdleFrame(bool towardsRight, bool facingScreen);
-AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const AnimationFrame& deltaFrame, const glm::vec3 offset);
+AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const float deltaOffset, const glm::vec3 offset);
 Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame, bool towardsRight, bool facingScreen);

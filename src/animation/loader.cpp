@@ -8,6 +8,7 @@
 #include <glm/glm.hpp>
 
 float yBias = 65.0f;
+float xBias = 0.0f;
 AnimationFrame loadInitialIdleFrame(bool towardsRight, bool facingScreen)
 {
     int XdirectionMultiplier = (towardsRight?1:-1);
@@ -62,24 +63,26 @@ AnimationFrame loadInitialIdleFrame(bool towardsRight, bool facingScreen)
             );
 
         NodePosition position;
-        position.x = x * XdirectionMultiplier;
-        position.y = (-(binZ) + yBias) * YdirectionMultiplier;
+        position.x = x + xBias;
+        position.y = (-(binZ) + yBias);
         position.z = binY ;
-
+        if(node == 18) {
+            std::cout << "RootX : " << position.x << std::endl;
+        }
         animationFrame.nodes.push_back(position);
     }
 
     return animationFrame;
 }
 
-AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const AnimationFrame& deltaFrame, const glm::vec3 offset){
+AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const float deltaOffset, const glm::vec3 offset){
     AnimationFrame absFrame;
     absFrame.nodes.reserve(idleFrame.nodes.size());
     for(int i = 0; i < idleFrame.nodes.size(); i++){
         NodePosition position;
-        position.x = idleFrame.nodes[i].x + deltaFrame.nodes[i].x - offset.x;
-        position.y = idleFrame.nodes[i].y + deltaFrame.nodes[i].y - offset.y;
-        position.z = idleFrame.nodes[i].z + deltaFrame.nodes[i].z - offset.z;
+        position.x = idleFrame.nodes[i].x + deltaOffset - offset.x;
+        position.y = idleFrame.nodes[i].y - offset.y;
+        position.z = idleFrame.nodes[i].z - offset.z;
         
         absFrame.nodes.push_back(position);
     }
@@ -158,8 +161,8 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             // Convert back to Blender coordinates:
             // x, y, z
 
-            position.x = ((x * XdirectionMultiplier) - idleFrame.nodes[node].x) ;
-            position.y = ((-binZ + yBias) *  YdirectionMultiplier) - idleFrame.nodes[node].y;
+            position.x = ((x + xBias) - idleFrame.nodes[node].x) ;
+            position.y = ((-binZ + yBias)) - idleFrame.nodes[node].y;
             position.z = (binY - idleFrame.nodes[node].z);
             // if(node == 18){
             //     std::cout << filename << " X: " << position.x << std::endl;

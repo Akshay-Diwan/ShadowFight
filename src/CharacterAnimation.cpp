@@ -33,12 +33,14 @@ player(player)
           << std::endl;
           
     std::cout << skeleton.bones.size() << std::endl;
-    if (!renderer.initialize(player.idleFrame, skeleton, player.capsules, player.facingScreen != player.towardsRight))
+    if (!renderer.initialize(player.idleFrame, skeleton, player))
     {
         std::cerr << "Renderer initialization failed\n";
     }
 };
 void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
+    int XdirectionMultiplier = (player.towardsRight?1:-1);
+
         if(frame == nullptr){
             float offset = (player.currentRelFrame).nodes[18].x * (1 - player.alphaM);
             // if(player.playerPosition.absPosition >= 958.721 || player.playerPosition.absPosition <= -302.435){
@@ -55,10 +57,10 @@ void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
             //     }
             // }
             // else{
-                player.playerPosition.rootOffset += player.currentRelFrame.nodes[18].x;
+                player.playerPosition.rootOffset += XdirectionMultiplier * player.currentRelFrame.nodes[18].x;
             // }  
             // std::cout << "AlphaM" << player.alphaM << std::endl;
-            player.idleFrame = createAbsoluteFrame(player.idleFrame, player.currentRelFrame, glm::vec3(offset, 0, 0));
+            player.idleFrame = createAbsoluteFrame(player.idleFrame, player.currentRelFrame.nodes[18].x * XdirectionMultiplier, glm::vec3(offset, 0, 0));
             auto it = animationMap.find(AnimationState::KICK);
             player.currentRelFrame = (it != animationMap.end() && !it->second.frames.empty())
             ? it->second.frames[0]
@@ -113,6 +115,8 @@ void CharacterAnimation::handleIDLE(){
     // );
 }
 void CharacterAnimation::handleACTIVE(){
+    int XdirectionMultiplier = (player.towardsRight?1:-1);
+    
     animationManager->update(1.0f / 60.0f);
     if (player.state != CharacterState::IDLE){
         AnimationFrame currentRelFrame = *animationManager->getCurrentFrame();
@@ -123,7 +127,7 @@ void CharacterAnimation::handleACTIVE(){
         player.playerPosition.delta = 0;
         player.currentRelFrame = idleRelFrame;
     }
-    player.playerPosition.absPosition = player.playerPosition.rootOffset + player.currentRelFrame.nodes[18].x;
+    player.playerPosition.absPosition = player.playerPosition.rootOffset +  (XdirectionMultiplier * player.currentRelFrame.nodes[18].x);
         // glm::vec3 offset = glm::vec3(,0.0f, 0.0f);
     
 }

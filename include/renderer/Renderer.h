@@ -9,6 +9,7 @@
 #include "renderer/Shader.h"
 #include "string"
 #include "renderer/Figure.h"
+#include "Player.h"
 
 
 class Renderer
@@ -20,23 +21,19 @@ public:
     bool initialize(
         const AnimationFrame& frame,
         const Skeleton& skeleton,
-        std::vector<Capsule>& capsules,
-        bool swap
+        Player& player
     );
     void renderFrame(
         const AnimationFrame& frame,
         const Skeleton& skeleton,
         const AnimationFrame& idleFrame,
-        const float alphaM,
-        std::vector<Capsule>& capsules,
-        bool swap
+        Player& player
         // glm::vec3 offset = glm::vec3(0.0f,0.0f,0.0f)
     );
     void initialRender(
         const AnimationFrame& idleFrame,
         const Skeleton& skeleton,
-        std::vector<Capsule>& capsules,
-        bool swap
+        Player& player
     );
 
     private:

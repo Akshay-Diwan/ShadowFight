@@ -1,6 +1,7 @@
 #pragma once 
 enum class AnimationState {
     IDLE,
+    CHANGE_DIRECTION,
     DOUBLE_PUNCH,
     KICK,
     FRONT_KICK,

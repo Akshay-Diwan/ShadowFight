@@ -6,6 +6,7 @@
 #include "CharacterAnimation.h"
 #include "PlayerState.h"
 #include "Game.h"
+#include "KeyMap.h"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
@@ -64,13 +65,21 @@ int main()
     
     BackgroundRenderer bgRenderer;
     Player player1;
+    player1.playerPosition.rootOffset = 231.845f;
+    player1.playerPosition.absPosition = 231.845f;
+    player1.towardsRight = false;
+    player1.keySet = PLAYER_1_KEYS;
     player1.capsules = capsules;
+    
     AnimationManager animationManager1;
     CharacterAnimation playerAnimation1(window, &animationManager1, player1);
     PlayerState playerState1(window, &animationManager1, &playerAnimation1, player1);
+    
     Player player2;
-    player2.towardsRight = true;
+    player2.playerPosition.rootOffset = 231.845f;
     player2.capsules = capsules;
+    player2.keySet = PLAYER_2_KEYS;
+
     AnimationManager animationManager2;
     CharacterAnimation playerAnimation2(window, &animationManager2, player2);
     PlayerState playerState2(window, &animationManager2, &playerAnimation2, player2);
@@ -86,31 +95,37 @@ int main()
             GL_COLOR_BUFFER_BIT |
             GL_DEPTH_BUFFER_BIT
         );
-        playerState1.updateState();
-        playerState2.updateState();
+        // if(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset){
+        //     std::cout << "p1 > p2" << std::endl;
+        //     player1.towardsRight = false; player2.towardsRight = true;
+        // }
+        // else if(player1.playerPosition.rootOffset < player2.playerPosition.rootOffset){
+        //     std::cout << "p1 < p2" << std::endl;
+        //     player1.towardsRight = true; player2.towardsRight = false;
+        // }
+        playerState1.updateState(false);
+        playerState2.updateState(false);
         playerAnimation1.updateFrame();
         playerAnimation2.updateFrame();
         game.calculateAlpha();
         // std::cout << player1.playerPosition.absPosition << std::endl;
         // std::cout << "Z : " <<  player1.idleFrame.nodes[18].z << std::endl;
+        // std::cout << "player1: " << player1.playerPosition.absPosition << std::endl;
+        // std::cout << "player2: " << player2.playerPosition.absPosition << std::endl;
         bgRenderer.render(player1.playerPosition.delta, 1.0f - player1.alphaM);
         
         playerAnimation1.getRenderer()->renderFrame(
             player1.currentRelFrame,
             skeleton,
             player1.idleFrame,
-            player1.alphaM,
-            player1.capsules,
-            player1.towardsRight != player1.facingScreen
+            player1
         );
-        playerAnimation2.getRenderer()->renderFrame(
-            player2.currentRelFrame,
-            skeleton,
-            player2.idleFrame,
-            player2.alphaM,
-            player2.capsules,
-            player2.towardsRight != player2.facingScreen
-        );
+        // playerAnimation2.getRenderer()->renderFrame(
+        //     player2.currentRelFrame,
+        //     skeleton,
+        //     player2.idleFrame,
+        //     player2
+        // );
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

@@ -9,7 +9,7 @@
 class PlayerState{
     public:
     PlayerState(GLFWwindow* window, AnimationManager* animationManager, CharacterAnimation* characterAnimator, Player& player);
-    void updateState();
+    void updateState(bool needsDirectionChange);
     
     private:
     // State transition handlers (state machine logic).
@@ -20,7 +20,7 @@ class PlayerState{
     void handleBeingAttacked(bool isTransistion);
     void handleFallen(bool isTransistion);
     void handleKO(bool isTransistion);
-    
+    void handleDirectionChange(bool isTransistion);
     // Transition helpers.
     void transitionTo(CharacterState nextState);
     void stateHandler(bool isTransistion);
