@@ -2,16 +2,23 @@
 #include <stdlib.h>
 #include "iostream"
 #include "algorithm"
+#include "AttackSystemResponse.h"
+#include "AttackSystem.h"
 
 Game::Game(Player& player1):
 player1(player1),
 player2(player1)
-{}
+{
+    AttackSystem attackSystem;
+}
 
 Game::Game(Player& player1, Player& player2):
 player1(player1),
 player2(player2)
-{}
+{
+    AttackSystem attackSystem;
+
+}
 
 float smoothstep(float edge0, float edge1, float x)
 {
@@ -37,4 +44,21 @@ void Game::calculateAlpha(){
     player1.alphaM = 1;
     player2.alphaM = 1;
     // std::cout << "alphaM : " << player1.alphaM << std::endl;
+}
+AttackSystemResponse Game::checkForAttacks(){
+    if(player1.state == CharacterState::ATTACKING && attackSystem.detectAttack(player1, player2)){
+        AttackSystemResponse response = {
+            true, &player1, &player2
+        };
+        return response;
+    }
+    if(player2.state == CharacterState::ATTACKING && attackSystem.detectAttack(player2, player1)){
+        AttackSystemResponse response = {
+            true, &player1, &player2
+        };
+        return response;
+    }
+    return {
+        false, nullptr, nullptr
+    };
 }

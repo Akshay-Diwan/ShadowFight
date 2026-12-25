@@ -12,6 +12,8 @@ struct NodePosition
 
 struct AnimationFrame
 {
+    int frameNo = 0;
+    int mID = 0;
     std::vector<NodePosition> nodes;
 };
 

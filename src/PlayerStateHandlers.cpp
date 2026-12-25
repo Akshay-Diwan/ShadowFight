@@ -38,8 +38,8 @@ void PlayerState::stateHandler(bool isTransistion){
     } 
     if (isAnimationFinished() && player.state != CharacterState::IDLE) {
         // End checkpoint reached.
-        if(player.state == CharacterState::CHANGING_DIRECTION){
-            player.towardsRight = !player.towardsRight;
+        if(player.state == CharacterState::ATTACKING) {
+            player.lastDetectedmID = -1;
         }
         characterAnimator->setIdleFrame(nullptr);
         if (hp == 0) {
@@ -63,7 +63,7 @@ void PlayerState::transitionTo(CharacterState nextState, bool direction) {
 
 void PlayerState::handleIdle(bool isTransistion) {
     // Active IDLE behavior (no state transitions here).
-
+    
 }
 
 void PlayerState::handleBlock(bool isTransistion) {
@@ -76,13 +76,14 @@ void PlayerState::handleDirectionChange(bool isTransistion){
 }
 void PlayerState::handleAttacking(bool isTransistion) {
     // Active ATTACKING behavior while attack animation/state is active.
-    std::cout << "handle attack" << std::endl;
+    // std::cout << "handle attack" << std::endl;
     if(isTransistion){
         if(glfwGetKey(window, player.keySet[(int)InputAction::Punch]) == GLFW_PRESS){
             characterAnimator->setAnimation(AnimationState::DOUBLE_PUNCH);
         }
         else if(glfwGetKey(window, player.keySet[(int)InputAction::Kick]) == GLFW_PRESS){
             characterAnimator->setAnimation(AnimationState::KICK);
+            player.animationState = AnimationState::KICK;
         }
     }
 }

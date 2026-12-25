@@ -31,6 +31,8 @@ class Capsule
 public:
     glm::vec3 idleP1;
     glm::vec3 idleP2;
+    glm::vec3 currentP1;
+    glm::vec3 currentP2;
     float radius1;
     float radius2;
 

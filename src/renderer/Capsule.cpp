@@ -80,8 +80,8 @@ void Capsule::createMesh(
 {
     if (radialSegments < 3 || hemisphereRings < 1)
         return;
-    idleP1 = p1;
-    idleP2 = p2;
+    idleP1 = p1; currentP1 = p1;
+    idleP2 = p2; currentP2 = p2;
     const float hemisphereRadius = radius1;
     const float cylinderRadius = radius1;
 
@@ -288,6 +288,7 @@ void Capsule::transformMesh(
 )
 {
     glm::vec3 newAxis = newP2 - newP1;
+    currentP1 = newP1; currentP2 = newP2;
     float length = glm::length(newAxis);
 
     if (length < 0.0001f)

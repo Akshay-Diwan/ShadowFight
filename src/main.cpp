@@ -12,6 +12,20 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
 glViewport(0, 0, width, height);
 }
+
+void trialCapsules(Player& player){
+    int frameCount = 24;
+    std::vector<std::vector<Capsule*>> frameHitCapsules;
+    std::vector<Capsule*> hitCapsules;
+    for(int i = 0; i < 16; i++){
+        hitCapsules.push_back(&player.capsules[i]);
+    }
+    for(int i = 0; i < frameCount; i++){
+        frameHitCapsules.push_back(hitCapsules);
+    }
+    player.animationHitCapsules[AnimationState::KICK] = frameHitCapsules;
+}
+
 int main()
 {
     if (!glfwInit())
@@ -70,6 +84,7 @@ int main()
     player1.towardsRight = true;
     player1.keySet = PLAYER_1_KEYS;
     player1.capsules = capsules;
+    trialCapsules(player1);
     
     AnimationManager animationManager1;
     CharacterAnimation playerAnimation1(window, &animationManager1, player1);
@@ -81,6 +96,7 @@ int main()
     player2.towardsRight = false;
     player2.capsules = capsules;
     player2.keySet = PLAYER_2_KEYS;
+    trialCapsules(player2);
 
     AnimationManager animationManager2;
     CharacterAnimation playerAnimation2(window, &animationManager2, player2);
@@ -105,7 +121,10 @@ int main()
         //     std::cout << "p1 < p2" << std::endl;
         //     player1.towardsRight = true; player2.towardsRight = false;
         // }
-        
+        AttackSystemResponse response = game.checkForAttacks();
+        if(response.attacking) {
+            std::cout << "Attack detected!" << std::endl;
+        }
         playerState1.updateState(player2.playerPosition.rootOffset > player1.playerPosition.rootOffset);
         playerState2.updateState(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset);
         playerAnimation1.updateFrame();
@@ -138,4 +157,3 @@ int main()
 
     return 0;
 }
-
