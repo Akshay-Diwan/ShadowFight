@@ -9,22 +9,22 @@ window(window),
 animationManager(animationManager),
 player(player)
 {
-    player.idleFrame = loadInitialIdleFrame(player.towardsRight, player.facingScreen);
-    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", player.idleFrame, player.towardsRight, player.facingScreen);
+    player.idleFrame = loadInitialIdleFrame(player.playerPosition.rootOffset);
+    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::KICK] = kickAnimation;
-    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/punch.bin", player.idleFrame, player.towardsRight, player.facingScreen);
+    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/punch.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::DOUBLE_PUNCH] = punchAnimation;
-    Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", player.idleFrame, player.towardsRight, player.facingScreen);
+    Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::DOUGH] = doughAnimation;
-    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", player.idleFrame, player.towardsRight, player.facingScreen);
+    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::MOVE_BACK] = moveBackAnimation;
-    Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", player.idleFrame, player.towardsRight, player.facingScreen);
+    Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::MOVE_FRONT] = moveFrontAnimation;
-    Animation JumpAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/jump.bin", player.idleFrame, player.towardsRight, player.facingScreen);
+    Animation JumpAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/jump.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::JUMP] = JumpAnimation;
-    Animation frontFlipAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_roll.bin", player.idleFrame, player.towardsRight, player.facingScreen);
+    Animation frontFlipAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_roll.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::FRONT_ROLL] = frontFlipAnimation;
-    Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame, player.towardsRight, player.facingScreen);
+    Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::FRONT_FLIP] = frontRollAnimation;
     idleRelFrame = kickAnimation.frames[0];
     player.currentRelFrame = kickAnimation.frames[0];

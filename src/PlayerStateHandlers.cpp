@@ -43,13 +43,13 @@ void PlayerState::stateHandler(bool isTransistion){
         }
         characterAnimator->setIdleFrame(nullptr);
         if (hp == 0) {
-            transitionTo(CharacterState::KO);
+            transitionTo(CharacterState::KO, player.towardsRight);
         } else {
-            transitionTo(CharacterState::IDLE);
+            transitionTo(CharacterState::IDLE, player.towardsRight);
         }
     }
 }
-void PlayerState::transitionTo(CharacterState nextState) {
+void PlayerState::transitionTo(CharacterState nextState, bool direction) {
     if (player.state == nextState) {
         // Self-loop transition (e.g. BEING_ATTACKED -> BEING_ATTACKED).
         // State machine can decide retrigger behavior; playback restart is intentionally not forced.
@@ -57,6 +57,7 @@ void PlayerState::transitionTo(CharacterState nextState) {
         return;
     }
     player.state = nextState;
+    player.towardsRight = direction;
     stateHandler(true);
 }
 
@@ -122,9 +123,9 @@ void PlayerState::handleBeingAttacked(bool isTransistion) {
     if (isAnimationFinished()) {
         // End checkpoint reached: evaluate isFallen?
         if (isFallen) {
-            transitionTo(CharacterState::FALLEN);
+            transitionTo(CharacterState::FALLEN, player.towardsRight);
         } else {
-            transitionTo(CharacterState::IDLE);
+            transitionTo(CharacterState::IDLE, player.towardsRight);
         }  
     }
 }

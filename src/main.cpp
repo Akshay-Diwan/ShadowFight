@@ -65,9 +65,9 @@ int main()
     
     BackgroundRenderer bgRenderer;
     Player player1;
-    player1.playerPosition.rootOffset = 231.845f;
-    player1.playerPosition.absPosition = 231.845f;
-    player1.towardsRight = false;
+    player1.playerPosition.rootOffset = -231.845f;
+    player1.playerPosition.absPosition = -231.845f;
+    player1.towardsRight = true;
     player1.keySet = PLAYER_1_KEYS;
     player1.capsules = capsules;
     
@@ -77,6 +77,8 @@ int main()
     
     Player player2;
     player2.playerPosition.rootOffset = 231.845f;
+    player2.playerPosition.absPosition = 231.845f;
+    player2.towardsRight = false;
     player2.capsules = capsules;
     player2.keySet = PLAYER_2_KEYS;
 
@@ -103,8 +105,9 @@ int main()
         //     std::cout << "p1 < p2" << std::endl;
         //     player1.towardsRight = true; player2.towardsRight = false;
         // }
-        playerState1.updateState(false);
-        playerState2.updateState(false);
+        
+        playerState1.updateState(player2.playerPosition.rootOffset > player1.playerPosition.rootOffset);
+        playerState2.updateState(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset);
         playerAnimation1.updateFrame();
         playerAnimation2.updateFrame();
         game.calculateAlpha();
@@ -120,12 +123,12 @@ int main()
             player1.idleFrame,
             player1
         );
-        // playerAnimation2.getRenderer()->renderFrame(
-        //     player2.currentRelFrame,
-        //     skeleton,
-        //     player2.idleFrame,
-        //     player2
-        // );
+        playerAnimation2.getRenderer()->renderFrame(
+            player2.currentRelFrame,
+            skeleton,
+            player2.idleFrame,
+            player2
+        );
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

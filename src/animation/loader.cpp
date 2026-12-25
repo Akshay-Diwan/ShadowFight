@@ -8,12 +8,10 @@
 #include <glm/glm.hpp>
 
 float yBias = 65.0f;
-float xBias = 0.0f;
-AnimationFrame loadInitialIdleFrame(bool towardsRight, bool facingScreen)
-{
-    int XdirectionMultiplier = (towardsRight?1:-1);
-    int YdirectionMultiplier = (facingScreen?1:-1);
+float xBias = -231.845f; //To subtract Blender offset of 231.845
 
+AnimationFrame loadInitialIdleFrame(float playerOffset)
+{
     std::ifstream file(
         "C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin",
         std::ios::binary
@@ -63,7 +61,7 @@ AnimationFrame loadInitialIdleFrame(bool towardsRight, bool facingScreen)
             );
 
         NodePosition position;
-        position.x = x + xBias;
+        position.x = x + xBias + playerOffset;
         position.y = (-(binZ) + yBias);
         position.z = binY ;
         if(node == 18) {
@@ -88,11 +86,8 @@ AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const float 
     }
     return absFrame;
 }
-Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame, bool towardsRight, bool facingScreen)
-{
-    int XdirectionMultiplier = (towardsRight?1:-1);
-    int YdirectionMultiplier = (facingScreen?1:-1);
-    
+Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame, float playerOffset)
+{  
     std::ifstream file(filename, std::ios::binary);
 
     if (!file)
@@ -161,7 +156,7 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             // Convert back to Blender coordinates:
             // x, y, z
 
-            position.x = ((x + xBias) - idleFrame.nodes[node].x) ;
+            position.x = ((x + xBias + playerOffset) - idleFrame.nodes[node].x) ;
             position.y = ((-binZ + yBias)) - idleFrame.nodes[node].y;
             position.z = (binY - idleFrame.nodes[node].z);
             // if(node == 18){

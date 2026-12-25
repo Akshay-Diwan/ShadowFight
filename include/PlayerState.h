@@ -22,7 +22,7 @@ class PlayerState{
     void handleKO(bool isTransistion);
     void handleDirectionChange(bool isTransistion);
     // Transition helpers.
-    void transitionTo(CharacterState nextState);
+    void transitionTo(CharacterState nextState,bool direction);
     void stateHandler(bool isTransistion);
     bool isAnimationFinished() const;
     bool hasAttackKeyPress() const;

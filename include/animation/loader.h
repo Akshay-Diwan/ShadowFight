@@ -4,6 +4,6 @@
 #include "glm/glm.hpp"
 #include <string>
 
-AnimationFrame loadInitialIdleFrame(bool towardsRight, bool facingScreen);
+AnimationFrame loadInitialIdleFrame(float playerOffset);
 AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const float deltaOffset, const glm::vec3 offset);
-Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame, bool towardsRight, bool facingScreen);
+Animation loadAnimation(const std::string& filename, const AnimationFrame& idleFrame, float playerOffset);
