@@ -7,13 +7,13 @@
 #include "iostream"
 #include <glm/glm.hpp>
 
-float yBias = 65.0f;
+// float yBias = 65.0f;
 // float xBias = -231.845f; //To subtract Blender offset of 231.845
 
 AnimationFrame loadInitialIdleFrame(float playerOffset)
 {
     std::ifstream file(
-        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin",
+        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/animations/move_front.bin",
         std::ios::binary
     );
 
@@ -45,7 +45,8 @@ AnimationFrame loadInitialIdleFrame(float playerOffset)
     animationFrame.nodes.reserve(
         static_cast<std::size_t>(nodeCount)
     );
-    int xBias = 0;
+    float xBias = 0;
+    float yBias = 0;
     for (int32_t node = 0; node < nodeCount; ++node)
     {
         float x, binY, binZ;
@@ -62,16 +63,19 @@ AnimationFrame loadInitialIdleFrame(float playerOffset)
 
         NodePosition position;
         if(node == 18) {
+            std::cout << "Root y position" << -binZ << std::endl; 
             xBias = x;
+            yBias = -binZ;
         }
         position.x = x + playerOffset;
-        position.y = (-(binZ) + yBias);
+        position.y = -binZ;
         position.z = binY ;
         animationFrame.nodes.push_back(position);
     }
     for (int32_t node = 0; node < nodeCount; ++node)
     {
         animationFrame.nodes[node].x -= xBias;
+        animationFrame.nodes[node].y -= yBias;
     }
 
     return animationFrame;
@@ -117,6 +121,7 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
     float maxZ = -1000;
 
     int xBias = 0;
+    int yBias = 0;
     for (int frame = 0; frame < animation.frameCount; ++frame)
     {
         // Padding byte
@@ -163,9 +168,10 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             // x, y, z
             if(frame == 0 && node == 18){
                 xBias = x;
+                yBias = -binZ;
             }
             position.x = ((x + playerOffset) - idleFrame.nodes[node].x) ;
-            position.y = ((-binZ + yBias)) - idleFrame.nodes[node].y;
+            position.y = (-binZ) - idleFrame.nodes[node].y;
             position.z = (binY - idleFrame.nodes[node].z);
             // if(node == 18){
             //     std::cout << filename << " X: " << position.x << std::endl;
@@ -184,6 +190,7 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
         }
         for(int32_t node = 0; node < nodeCount; ++node){
             animationFrame.nodes[node].x -= xBias;
+            animationFrame.nodes[node].y -= yBias;
         }
         animation.frames.push_back(std::move(animationFrame));
     }

@@ -10,26 +10,10 @@ animationManager(animationManager),
 player(player)
 {
     player.idleFrame = loadInitialIdleFrame(player.playerPosition.rootOffset);
-    Animation kickAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/kick.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::KICK] = kickAnimation;
-    Animation punchAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/punch.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::DOUBLE_PUNCH] = punchAnimation;
-    Animation doughAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/Dough.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::DOUGH] = doughAnimation;
-    Animation moveBackAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_back.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::MOVE_BACK] = moveBackAnimation;
-    Animation moveFrontAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/move_front.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::MOVE_FRONT] = moveFrontAnimation;
-    Animation JumpAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/jump.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::JUMP] = JumpAnimation;
-    Animation frontFlipAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_roll.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::FRONT_ROLL] = frontFlipAnimation;
-    Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::FRONT_FLIP] = frontRollAnimation;
-    Animation highBlockAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/high_block.bin", player.idleFrame, player.playerPosition.rootOffset);
-    animationMap[AnimationState::HIGH_BLOCK] = highBlockAnimation;
-    idleRelFrame = kickAnimation.frames[0];
-    player.currentRelFrame = kickAnimation.frames[0];
+    loadPlayerAnimations();
+    
+    idleRelFrame = animationMap[AnimationState::KICK].frames[0];
+    player.currentRelFrame = animationMap[AnimationState::KICK].frames[0];
      std::cout << "Idle nodes: "
           << player.idleFrame.nodes.size()
           << std::endl;
@@ -80,6 +64,7 @@ Renderer* CharacterAnimation::getRenderer(){
 
 void CharacterAnimation::setAnimation(AnimationState newState)
 {
+    player.animationState = newState;
     auto it = animationMap.find(newState);
 
     if (it == animationMap.end()) {
@@ -132,6 +117,24 @@ void CharacterAnimation::handleACTIVE(){
     player.playerPosition.absPosition = player.playerPosition.rootOffset +  (XdirectionMultiplier * player.currentRelFrame.nodes[18].x);
         // glm::vec3 offset = glm::vec3(,0.0f, 0.0f);
     
+}
+
+void CharacterAnimation::loadPlayerAnimations() {
+    const std::string assetPath =
+        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/animations/";
+
+    for (const auto& config : animationConfigs) {
+
+        std::string fullPath = assetPath + config.filename;
+
+        Animation animation = loadAnimation(
+            fullPath,
+            player.idleFrame,
+            player.playerPosition.rootOffset
+        );
+
+        animationMap[config.state] = std::move(animation);
+    }
 }
 
 

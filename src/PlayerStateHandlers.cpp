@@ -4,8 +4,14 @@
 #include "CharacterAnimation.h"
 #include "animation/AnimationManager.h"
 #include "stdio.h"
+#include "stdlib.h"
+#include "set"
 #include "iostream"
 #include "KeyMap.h"
+
+
+std::set<AnimationState> changeFacingSet = {AnimationState::FRONT_KICK}; 
+
 bool PlayerState::isAnimationFinished() const {
     return animationManager && !animationManager->isPlaying();
 }
@@ -38,6 +44,10 @@ void PlayerState::stateHandler(bool isTransistion){
     } 
     if (isAnimationFinished() && player.state != CharacterState::IDLE) {
         // End checkpoint reached.
+         if (changeFacingSet.find(player.animationState) != changeFacingSet.end()) {
+            player.facingScreen = !player.facingScreen;
+            std::cout << "Change face " << std::endl;
+        }
         if(player.state == CharacterState::ATTACKING) {
             player.lastDetectedmID = -1;
         }
@@ -81,47 +91,54 @@ void PlayerState::handleDirectionChange(bool isTransistion){
     }
 }
 void PlayerState::handleAttacking(bool isTransistion) {
-    // Active ATTACKING behavior while attack animation/state is active.
-    // std::cout << "handle attack" << std::endl;
-    if(isTransistion){
-        if(glfwGetKey(window, player.keySet[(int)InputAction::Punch]) == GLFW_PRESS){
-            characterAnimator->setAnimation(AnimationState::DOUBLE_PUNCH);
+    if (isTransistion) {
+        const bool punch = glfwGetKey(window, player.keySet[(int)InputAction::Punch]) == GLFW_PRESS;
+        const bool kick  = glfwGetKey(window, player.keySet[(int)InputAction::Kick])  == GLFW_PRESS;
+        const bool up    = glfwGetKey(window, player.keySet[(int)InputAction::Up])    == GLFW_PRESS;
+        const bool down  = glfwGetKey(window, player.keySet[(int)InputAction::Down])  == GLFW_PRESS;
+
+        const int Front  = player.towardsRight ? (int)InputAction::Right : (int)InputAction::Left;
+        const int Back   = player.towardsRight ? (int)InputAction::Left  : (int)InputAction::Right;
+        const bool front = glfwGetKey(window, player.keySet[Front]) == GLFW_PRESS;
+        const bool back  = glfwGetKey(window, player.keySet[Back])  == GLFW_PRESS;
+
+        if (punch) {
+            if      (front) characterAnimator->setAnimation(AnimationState::HEAVY_PUNCH);
+            else if (down)  characterAnimator->setAnimation(AnimationState::LOW_PUNCH);
+            else if (back)  characterAnimator->setAnimation(AnimationState::SPIN_PUNCH);
+            else if (up)    characterAnimator->setAnimation(AnimationState::UPPER_CUT);
+            else            characterAnimator->setAnimation(AnimationState::PUNCH);
         }
-        else if(glfwGetKey(window, player.keySet[(int)InputAction::Kick]) == GLFW_PRESS){
-            characterAnimator->setAnimation(AnimationState::KICK);
-            player.animationState = AnimationState::KICK;
+        else if (kick) {
+            if      (front) characterAnimator->setAnimation(AnimationState::FRONT_KICK);
+            else if (down)  characterAnimator->setAnimation(AnimationState::SWEEP);
+            else if (back)  characterAnimator->setAnimation(AnimationState::BACK_KICK);
+            else if (up)    characterAnimator->setAnimation(AnimationState::SHORT_JUMP_KICK);
+            else            characterAnimator->setAnimation(AnimationState::KICK);
         }
     }
 }
 
 void PlayerState::handleMoving(bool isTransistion) {
-    if(isTransistion){
-        int Front = player.towardsRight? (int)InputAction::Right : (int)InputAction::Left;
-        int Back = player.towardsRight? (int)InputAction::Left : (int)InputAction::Right;
+    if (isTransistion) {
+        const int Front  = player.towardsRight ? (int)InputAction::Right : (int)InputAction::Left;
+        const int Back   = player.towardsRight ? (int)InputAction::Left  : (int)InputAction::Right;
+        const bool front = glfwGetKey(window, player.keySet[Front]) == GLFW_PRESS;
+        const bool back  = glfwGetKey(window, player.keySet[Back])  == GLFW_PRESS;
+        const bool up    = glfwGetKey(window, player.keySet[(int)InputAction::Up])   == GLFW_PRESS;
+        const bool down  = glfwGetKey(window, player.keySet[(int)InputAction::Down]) == GLFW_PRESS;
 
-        if(glfwGetKey(window, player.keySet[Front]) == GLFW_PRESS && glfwGetKey(window, player.keySet[(int)InputAction::Up]) == GLFW_PRESS){
-            characterAnimator->setAnimation(AnimationState::FRONT_FLIP);
-        }
-        else if(glfwGetKey(window, player.keySet[Front]) == GLFW_PRESS && glfwGetKey(window, player.keySet[(int)InputAction::Down]) == GLFW_PRESS){
-            characterAnimator->setAnimation(AnimationState::FRONT_ROLL);
-        }
-        else if(glfwGetKey(window, player.keySet[Back]) == GLFW_PRESS){
-            characterAnimator->setAnimation(AnimationState::MOVE_BACK);
-        }
-        else if(glfwGetKey(window, player.keySet[(int)InputAction::Down]) == GLFW_PRESS){
-            characterAnimator->setAnimation(AnimationState::DOUGH);
-        }
-        else if(glfwGetKey(window, player.keySet[Front]) == GLFW_PRESS){
-            characterAnimator->setAnimation(AnimationState::MOVE_FRONT);
-        }
-        else if(glfwGetKey(window, player.keySet[(int)InputAction::Up]) == GLFW_PRESS){
-            characterAnimator->setAnimation(AnimationState::JUMP);
-        }
+        if      (back && up)    characterAnimator->setAnimation(AnimationState::BACK_FLIP);
+        else if (back && down)  characterAnimator->setAnimation(AnimationState::BACK_ROLL);
+        else if (front && up)   characterAnimator->setAnimation(AnimationState::FRONT_FLIP);
+        else if (front && down) characterAnimator->setAnimation(AnimationState::FRONT_ROLL);
+        else if (back)          characterAnimator->setAnimation(AnimationState::MOVE_BACK);
+        else if (down)          characterAnimator->setAnimation(AnimationState::DOUGH);
+        else if (front)         characterAnimator->setAnimation(AnimationState::MOVE_FRONT);
+        else if (up)            characterAnimator->setAnimation(AnimationState::JUMP);
     }
-    else {
-    }
-    // Active MOVING behavior while movement animation/state is active.
 }
+
 void PlayerState::handleBeingAttacked(bool isTransistion) {
     // Active BEING_ATTACKED behavior while hit reaction is active.
     if(isTransistion){

@@ -5,7 +5,7 @@
 #include "AnimationState.h"
 #include "map"
 #include "animation/Animation.h"
-#include  "animation/AnimationManager.h"
+#include "animation/AnimationManager.h"
 #include "renderer/Skeletion.h"
 #include "renderer/Renderer.h"
 #include "GLFW/glfw3.h"
@@ -14,6 +14,41 @@
 /*
  Responsible for animation Management and updating frame
 */
+
+struct AnimationConfig {
+    AnimationState state;
+    const char* filename;
+};
+
+const AnimationConfig animationConfigs[] = {
+    // Punches
+    { AnimationState::PUNCH,        "punch/punch.bin" },
+    { AnimationState::HEAVY_PUNCH,  "punch/heavy_punch.bin" },
+    { AnimationState::LOW_PUNCH,    "punch/low_punch.bin" },
+    { AnimationState::UPPER_CUT,    "punch/upper_cut.bin" },
+    { AnimationState::SPIN_PUNCH,   "punch/spinning_punch.bin" },
+
+    // Kicks
+    { AnimationState::KICK,             "kicks/kick.bin" },
+    { AnimationState::FRONT_KICK,        "kicks/front_kick.bin"},
+    { AnimationState::SWEEP,            "kicks/sweep.bin" },
+    { AnimationState::SHORT_JUMP_KICK,  "kicks/short_jump_kick.bin" },
+    {AnimationState::BACK_KICK,         "kicks/back_kick.bin"},
+
+    // Movement / acrobatics
+    { AnimationState::MOVE_FRONT,  "move_front.bin" },
+    { AnimationState::MOVE_BACK,   "move_back.bin" },
+    { AnimationState::DOUGH,       "Dough.bin" },
+    { AnimationState::JUMP,        "jump.bin" },
+    { AnimationState::FRONT_ROLL,  "front_roll.bin" },
+    { AnimationState::FRONT_FLIP,  "front_flip.bin" },
+    { AnimationState::BACK_FLIP,   "back_flip.bin" },
+    { AnimationState::BACK_ROLL,   "back_roll.bin" },
+
+    // Defense
+    { AnimationState::HIGH_BLOCK,  "block/high_block.bin" }
+};
+
 class CharacterAnimation {
 public:
     CharacterAnimation(GLFWwindow* window, AnimationManager* animationManager, Player& player);
@@ -27,6 +62,7 @@ public:
 private:
     void handleIDLE();
     void handleACTIVE();
+    void loadPlayerAnimations();
     GLFWwindow* window;
 
     std::map<AnimationState, Animation> animationMap;

@@ -2,14 +2,27 @@
 enum class AnimationState {
     IDLE,
     CHANGE_DIRECTION,
-    DOUBLE_PUNCH,
+
+    PUNCH,
+    HEAVY_PUNCH,
+    LOW_PUNCH,
+    UPPER_CUT,
+    SPIN_PUNCH,
+
     KICK,
     FRONT_KICK,
+    SWEEP,
+    SHORT_JUMP_KICK,
+    BACK_KICK,
+
     MOVE_BACK,
     MOVE_FRONT,
     DOUGH,
     JUMP,
     FRONT_ROLL,
     FRONT_FLIP,
+    BACK_FLIP,
+    BACK_ROLL,
+    
     HIGH_BLOCK
 };
