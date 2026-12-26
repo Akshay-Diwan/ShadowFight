@@ -8,7 +8,7 @@
 #include <glm/glm.hpp>
 
 float yBias = 65.0f;
-float xBias = -231.845f; //To subtract Blender offset of 231.845
+// float xBias = -231.845f; //To subtract Blender offset of 231.845
 
 AnimationFrame loadInitialIdleFrame(float playerOffset)
 {
@@ -45,7 +45,7 @@ AnimationFrame loadInitialIdleFrame(float playerOffset)
     animationFrame.nodes.reserve(
         static_cast<std::size_t>(nodeCount)
     );
-
+    int xBias = 0;
     for (int32_t node = 0; node < nodeCount; ++node)
     {
         float x, binY, binZ;
@@ -61,13 +61,17 @@ AnimationFrame loadInitialIdleFrame(float playerOffset)
             );
 
         NodePosition position;
-        position.x = x + xBias + playerOffset;
+        if(node == 18) {
+            xBias = x;
+        }
+        position.x = x + playerOffset;
         position.y = (-(binZ) + yBias);
         position.z = binY ;
-        if(node == 18) {
-            std::cout << "RootX : " << position.x << std::endl;
-        }
         animationFrame.nodes.push_back(position);
+    }
+    for (int32_t node = 0; node < nodeCount; ++node)
+    {
+        animationFrame.nodes[node].x -= xBias;
     }
 
     return animationFrame;
@@ -111,6 +115,8 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
     float maxY = -1000;
     float minZ = 1000;
     float maxZ = -1000;
+
+    int xBias = 0;
     for (int frame = 0; frame < animation.frameCount; ++frame)
     {
         // Padding byte
@@ -155,8 +161,10 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             //
             // Convert back to Blender coordinates:
             // x, y, z
-
-            position.x = ((x + xBias + playerOffset) - idleFrame.nodes[node].x) ;
+            if(frame == 0 && node == 18){
+                xBias = x;
+            }
+            position.x = ((x + playerOffset) - idleFrame.nodes[node].x) ;
             position.y = ((-binZ + yBias)) - idleFrame.nodes[node].y;
             position.z = (binY - idleFrame.nodes[node].z);
             // if(node == 18){
@@ -174,7 +182,9 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
 
             animationFrame.nodes.push_back(position);
         }
-
+        for(int32_t node = 0; node < nodeCount; ++node){
+            animationFrame.nodes[node].x -= xBias;
+        }
         animation.frames.push_back(std::move(animationFrame));
     }
     // std::cout << "Coordinates : " << "\n"  

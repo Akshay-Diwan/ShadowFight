@@ -125,8 +125,11 @@ int main()
         if(response.attacking) {
             std::cout << "Attack detected!" << std::endl;
         }
-        playerState1.updateState(player2.playerPosition.rootOffset > player1.playerPosition.rootOffset);
-        playerState2.updateState(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset);
+        if(response.beingAttacked == &player1) playerState1.attackedBy = player2.animationState;
+        if(response.beingAttacked == &player2) playerState2.attackedBy = player1.animationState;
+
+        playerState1.updateState(player2.playerPosition.rootOffset > player1.playerPosition.rootOffset, response.beingAttacked == &player1);
+        playerState2.updateState(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset, response.beingAttacked == &player2);
         playerAnimation1.updateFrame();
         playerAnimation2.updateFrame();
         game.calculateAlpha();

@@ -26,6 +26,8 @@ player(player)
     animationMap[AnimationState::FRONT_ROLL] = frontFlipAnimation;
     Animation frontRollAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/front_flip.bin", player.idleFrame, player.playerPosition.rootOffset);
     animationMap[AnimationState::FRONT_FLIP] = frontRollAnimation;
+    Animation highBlockAnimation = loadAnimation("C:/Users/AKSHAY/Desktop/ShadowFight/assets/high_block.bin", player.idleFrame, player.playerPosition.rootOffset);
+    animationMap[AnimationState::HIGH_BLOCK] = highBlockAnimation;
     idleRelFrame = kickAnimation.frames[0];
     player.currentRelFrame = kickAnimation.frames[0];
      std::cout << "Idle nodes: "

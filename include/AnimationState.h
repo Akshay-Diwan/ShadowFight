@@ -10,5 +10,6 @@ enum class AnimationState {
     DOUGH,
     JUMP,
     FRONT_ROLL,
-    FRONT_FLIP
+    FRONT_FLIP,
+    HIGH_BLOCK
 };

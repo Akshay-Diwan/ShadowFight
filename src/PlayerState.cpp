@@ -14,7 +14,7 @@
      this->characterAnimator = characterAnimator;
  }
  
-void PlayerState::updateState(bool direction) {
+void PlayerState::updateState(bool direction, bool isAttacked) {
     // State-transition system
     if (player.state == CharacterState::IDLE) {
         if (hp == 0){ transitionTo(CharacterState::KO, direction); }
@@ -22,9 +22,6 @@ void PlayerState::updateState(bool direction) {
         else if (hasAttackKeyPress()) { transitionTo(CharacterState::ATTACKING, direction); }
         else if (hasMoveKeyPress()) { transitionTo(CharacterState::MOVING, direction);}
     }  
-    else if (player.state == CharacterState::BLOCK) {
-        return;
-    }
     else if (player.state == CharacterState::ATTACKING || player.state == CharacterState::MOVING || player.state == CharacterState::BEING_ATTACKED || player.state == CharacterState::FALLEN) {
         if (isAttacked) {
             transitionTo(CharacterState::BEING_ATTACKED , direction);

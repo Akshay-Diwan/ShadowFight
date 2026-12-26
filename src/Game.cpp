@@ -54,7 +54,7 @@ AttackSystemResponse Game::checkForAttacks(){
     }
     if(player2.state == CharacterState::ATTACKING && attackSystem.detectAttack(player2, player1)){
         AttackSystemResponse response = {
-            true, &player1, &player2
+            true, &player2, &player1
         };
         return response;
     }

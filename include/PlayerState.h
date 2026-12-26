@@ -9,8 +9,9 @@
 class PlayerState{
     public:
     PlayerState(GLFWwindow* window, AnimationManager* animationManager, CharacterAnimation* characterAnimator, Player& player);
-    void updateState(bool needsDirectionChange);
-    
+    void updateState(bool direction, bool isAttacked);
+    AnimationState attackedBy = AnimationState::IDLE;
+
     private:
     // State transition handlers (state machine logic).
     void handleIdle(bool isTransistion);
@@ -36,6 +37,5 @@ class PlayerState{
 
     // Conditions evaluated by the state machine.
     int hp = 100;
-    bool isAttacked = false;
     bool isFallen = false;
 };
