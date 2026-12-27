@@ -3,23 +3,23 @@
 #include "algorithm"
 
 bool AttackSystem::detectAttack(Player& pA, Player& pB){
-     if(pA.animationHitCapsules.find(pA.animationState) == pA.animationHitCapsules.end())
-        return false;
-     FrameHitCapsules& framehitCapsules = pA.animationHitCapsules[pA.animationState];
-
-
-    if(pA.currentRelFrame.mID > pA.lastDetectedmID && detectCollision(framehitCapsules[pA.currentRelFrame.frameNo], pB.capsules)){
-        pA.lastDetectedmID = pA.currentRelFrame.mID; 
+    
+    int currentmID = pA.hitCapsule.getmID(pA.animationState, pA.currentRelFrame.frameNo);
+    int side = (pA.facingScreen == pA.towardsRight)?0:1;
+    std::vector<Capsule*>* temp = pA.hitCapsule.getHitCapsules(pA.animationState, currentmID,side);
+    if(temp == nullptr) return false;
+    if(currentmID > pA.lastDetectedmID && detectCollision(*pA.hitCapsule.getHitCapsules(pA.animationState, currentmID,side), pB.hurtCapsules)){
+        pA.lastDetectedmID = currentmID; 
         return true;
     }
     return false;
 
 }
-bool AttackSystem::detectCollision(std::vector<Capsule*> hitCapsules, std::vector<Capsule> hurtCapules){
-    for(Capsule hurtCapsule: hurtCapules){
+bool AttackSystem::detectCollision(std::vector<Capsule*> hitCapsules, std::vector<Capsule*> hurtCapules){
+    for(Capsule* hurtCapsule: hurtCapules){
         for(Capsule* hitCapsules: hitCapsules){
             if(capsuleCollision(
-                hurtCapsule.currentP1, hurtCapsule.currentP2, hurtCapsule.radius1,
+                (*hurtCapsule).currentP1, (*hurtCapsule).currentP2, (*hurtCapsule).radius1,
                 (*hitCapsules).currentP1, (*hitCapsules).currentP2, (*hitCapsules).radius1
             )) return true;
         }

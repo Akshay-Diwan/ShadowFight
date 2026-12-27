@@ -8,26 +8,17 @@
 #include "Game.h"
 #include "KeyMap.h"
 
+
+
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
 glViewport(0, 0, width, height);
 }
 
-void trialCapsules(Player& player){
-    int frameCount = 24;
-    std::vector<std::vector<Capsule*>> frameHitCapsules;
-    std::vector<Capsule*> hitCapsules;
-    for(int i = 0; i < 16; i++){
-        hitCapsules.push_back(&player.capsules[i]);
-    }
-    for(int i = 0; i < frameCount; i++){
-        frameHitCapsules.push_back(hitCapsules);
-    }
-    player.animationHitCapsules[AnimationState::KICK] = frameHitCapsules;
-}
-
 int main()
 {
+    std::map<AnimationState, std::pair<AnimationState, AnimationState>> attackDefenseMap;
+    attackDefenseMap[AnimationState::KICK] = {AnimationState::HIGH_BLOCK, AnimationState::HIGH_BLOCK};
     if (!glfwInit())
     {
         std::cerr << "Failed to initialize GLFW\n";
@@ -78,30 +69,28 @@ int main()
 
     
     BackgroundRenderer bgRenderer;
-    Player player1;
+    Player player1(capsules);
     player1.playerPosition.rootOffset = -231.845f;
     player1.playerPosition.absPosition = -231.845f;
     player1.towardsRight = true;
     player1.keySet = PLAYER_1_KEYS;
-    player1.capsules = capsules;
-    trialCapsules(player1);
     
     AnimationManager animationManager1;
     CharacterAnimation playerAnimation1(window, &animationManager1, player1);
     PlayerState playerState1(window, &animationManager1, &playerAnimation1, player1);
     
-    Player player2;
+    Player player2(capsules);
     player2.playerPosition.rootOffset = 231.845f;
     player2.playerPosition.absPosition = 231.845f;
     player2.towardsRight = false;
-    player2.capsules = capsules;
     player2.keySet = PLAYER_2_KEYS;
-    trialCapsules(player2);
 
     AnimationManager animationManager2;
     CharacterAnimation playerAnimation2(window, &animationManager2, player2);
     PlayerState playerState2(window, &animationManager2, &playerAnimation2, player2);
-
+    for(Capsule* capsule : player1.hurtCapsules){
+        std::cout << (*capsule).edgeName << std::endl;
+    }
     
     Game game(player1, player2);
     // game.player1 = player;

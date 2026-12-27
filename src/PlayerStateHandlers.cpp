@@ -78,9 +78,12 @@ void PlayerState::handleIdle(bool isTransistion) {
 
 void PlayerState::handleBlock(bool isTransistion) {
     if(isTransistion){
-        if(attackedBy == AnimationState::KICK){
+        if(attackedBy == AnimationState::KICK || attackedBy == AnimationState::PUNCH){
             characterAnimator->setAnimation(AnimationState::HIGH_BLOCK);
         }
+        // if(attackedBy == AnimationState::HEAVY_PUNCH){
+        //     characterAnimator->setAnimation(AnimationState::)
+        // }
     }
     
     // Active BLOCK behavior while block animation/state is active.

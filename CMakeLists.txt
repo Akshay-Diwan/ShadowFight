@@ -28,6 +28,8 @@ add_executable(ShadowFight
     src/CharacterAnimation.cpp
     src/Game.cpp
     src/AttackSystem.cpp
+    src/Player.cpp
+    src/HitCapsule.cpp
     ${ANIMATION_SOURCES}
     ${RENDERER_SOURCES}
 )
