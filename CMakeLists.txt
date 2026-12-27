@@ -27,6 +27,7 @@ add_executable(ShadowFight
     src/PlayerStateHandlers.cpp
     src/CharacterAnimation.cpp
     src/Game.cpp
+    src/AttackDefenseMap.cpp
     src/AttackSystem.cpp
     src/Player.cpp
     src/HitCapsule.cpp

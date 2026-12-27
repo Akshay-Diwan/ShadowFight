@@ -26,40 +26,40 @@ bool Renderer::initialize(const AnimationFrame& idleFrame,
 )
 {
     capsuleShader.use();
-//     glm::vec3 center(0.0f, 0.0f, 115.0f);
+//      glm::vec3 center(0.0f, 0.0f, 115.0f);
 
-//     glm::vec3 cameraPos(0.0f, 0.0f, 900.0f);
-//     glm::vec3 target(0.0f, 0.0f, 0.0f);
-//     glm::vec3 up(0.0f, 1.0f, 0.0f);
+//      glm::vec3 cameraPos(0.0f, 0.0f, 900.0f);
+//      glm::vec3 target(0.0f, 0.0f, 0.0f);
+//      glm::vec3 up(0.0f, 1.0f, 0.0f);
 
-//   glm::mat4 view = glm::lookAt(cameraPos, target, up);
+//    glm::mat4 view = glm::lookAt(cameraPos, target, up);
 
-//   float aspect = 1280.0f / 720.0f;
-//   float halfWidth = 450.0f;
-//   float halfHeight = halfWidth / aspect;   // 253.125
+//    float aspect = 1280.0f / 720.0f;
+//    float halfWidth = 450.0f;
+//    float halfHeight = halfWidth / aspect;   // 253.125
 
-//   glm::mat4 projection = glm::ortho(
-//       -halfWidth, halfWidth,
-//       -halfHeight, halfHeight,
-//        0.1f, 2000.0f
-//   );
+//    glm::mat4 projection = glm::ortho(
+//        -halfWidth, halfWidth,
+//        -halfHeight, halfHeight,
+//         0.1f, 2000.0f
+//    );
 
 
- glm::vec3 cameraPos(0.0f, -900.0f, 115.0f);
- glm::vec3 target(0.0f,    0.0f, 115.0f);
- glm::vec3 up(0.0f, 0.0f, 1.0f);
+  glm::vec3 cameraPos(0.0f, -900.0f, 115.0f);
+  glm::vec3 target(0.0f,    0.0f, 115.0f);
+  glm::vec3 up(0.0f, 0.0f, 1.0f);
 
- glm::mat4 view = glm::lookAt(cameraPos, target, up);
+  glm::mat4 view = glm::lookAt(cameraPos, target, up);
 
-  float aspect = 1280.0f / 720.0f;
-  float halfWidth = 450.0f;
-  float halfHeight = halfWidth / aspect;   // 253.125
+   float aspect = 1280.0f / 720.0f;
+   float halfWidth = 450.0f;
+   float halfHeight = halfWidth / aspect;   // 253.125
 
-  glm::mat4 projection = glm::ortho(
-      -halfWidth, halfWidth,
-      65.0f - halfHeight, 65.0f + halfHeight,   // -138.125 .. 368.125
-       0.1f, 2000.0f
-  );
+   glm::mat4 projection = glm::ortho(
+       -halfWidth, halfWidth,
+       65.0f - halfHeight, 65.0f + halfHeight,   // -138.125 .. 368.125
+        0.1f, 2000.0f
+   );
  glm::mat4 model = glm::mat4(1.0f);
 
     capsuleShader.setMat4("uView", view);

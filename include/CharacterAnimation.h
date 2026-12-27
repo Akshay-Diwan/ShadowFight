@@ -46,7 +46,14 @@ const AnimationConfig animationConfigs[] = {
     { AnimationState::BACK_ROLL,   "back_roll.bin" },
 
     // Defense
-    { AnimationState::HIGH_BLOCK,  "block/high_block.bin" }
+    { AnimationState::HIGH_BLOCK,  "block/high_block.bin" },
+    { AnimationState::MIDDLE_BLOCK, "block/middle_block.bin"},
+
+    // Hit
+    { AnimationState::HIGH_HIT,  "hit/high_hit.bin" },
+    { AnimationState::MIDDLE_HIT, "hit/middle_hit.bin"},
+    { AnimationState::HIGH_HIT_SHORT, "hit/high_hit_short.bin"}
+
 };
 
 class CharacterAnimation {

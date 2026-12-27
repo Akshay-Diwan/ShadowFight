@@ -40,6 +40,7 @@ void Player::loadHitCapsules(){
     id.clear();
     id.push_back(capsuleIndexes);
     loadAnimationHitCap(AnimationState::PUNCH, mIDList, id);
+    loadAnimationHitCap(AnimationState::HEAVY_PUNCH, mIDList, id);
 
 
 }

@@ -8,6 +8,7 @@
 #include "set"
 #include "iostream"
 #include "KeyMap.h"
+#include "AttackDefenseMap.h"
 
 
 std::set<AnimationState> changeFacingSet = {AnimationState::FRONT_KICK}; 
@@ -78,9 +79,8 @@ void PlayerState::handleIdle(bool isTransistion) {
 
 void PlayerState::handleBlock(bool isTransistion) {
     if(isTransistion){
-        if(attackedBy == AnimationState::KICK || attackedBy == AnimationState::PUNCH){
-            characterAnimator->setAnimation(AnimationState::HIGH_BLOCK);
-        }
+        AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, false, false});
+        characterAnimator->setAnimation(newState);
         // if(attackedBy == AnimationState::HEAVY_PUNCH){
         //     characterAnimator->setAnimation(AnimationState::)
         // }
@@ -145,7 +145,8 @@ void PlayerState::handleMoving(bool isTransistion) {
 void PlayerState::handleBeingAttacked(bool isTransistion) {
     // Active BEING_ATTACKED behavior while hit reaction is active.
     if(isTransistion){
-
+        AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, false, false});
+        characterAnimator->setAnimation(newState);
     }
     if (isAnimationFinished()) {
         // End checkpoint reached: evaluate isFallen?

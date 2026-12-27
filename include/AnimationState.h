@@ -24,5 +24,11 @@ enum class AnimationState {
     BACK_FLIP,
     BACK_ROLL,
     
-    HIGH_BLOCK
+    HIGH_BLOCK,
+    MIDDLE_BLOCK,
+
+    HIGH_HIT,
+    MIDDLE_HIT,
+    HIGH_HIT_SHORT
+
 };

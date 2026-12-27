@@ -68,7 +68,7 @@ void CharacterAnimation::setAnimation(AnimationState newState)
     auto it = animationMap.find(newState);
 
     if (it == animationMap.end()) {
-        std::cerr << "Animation not found in map for state\n";
+        std::cerr << "Animation not found in map for state = " << (int)newState << std::endl;
         return;
     }
     // Playback only: the state machine (PlayerState) owns currentState.

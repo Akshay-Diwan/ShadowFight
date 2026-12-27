@@ -7,6 +7,7 @@
 #include "PlayerState.h"
 #include "Game.h"
 #include "KeyMap.h"
+#include "AttackDefenseMap.h"
 
 
 
@@ -66,7 +67,7 @@ int main()
         << glGetString(GL_VERSION)
         << '\n';
 
-
+    AttackDefenseMap::GetInstance().PopulateAnimationSystem();
     
     BackgroundRenderer bgRenderer;
     Player player1(capsules);
