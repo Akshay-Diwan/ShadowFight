@@ -6,6 +6,8 @@
 #include "CharacterAnimation.h"
 #include "Player.h"
 
+using PressedAction = std::array<bool, 6>; 
+
 class PlayerState{
     public:
     PlayerState(GLFWwindow* window, AnimationManager* animationManager, CharacterAnimation* characterAnimator, Player& player);
@@ -14,6 +16,7 @@ class PlayerState{
 
     private:
     // State transition handlers (state machine logic).
+    PressedAction pressedActions = {false, false, false, false, false};
     void handleIdle(bool isTransistion);
     void handleBlock(bool isTransistion);
     void handleAttacking(bool isTransistion);
@@ -26,9 +29,11 @@ class PlayerState{
     void transitionTo(CharacterState nextState,bool direction);
     void stateHandler(bool isTransistion);
     bool isAnimationFinished() const;
-    bool hasAttackKeyPress() const;
-    bool hasMoveKeyPress() const;
-    bool hasAnyActionKeyPress() const;
+    bool hasAttackKeyPress();
+    bool hasMoveKeyPress();
+    bool hasAnyActionKeyPress() ;
+    void hasAnyKeyReleased();
+
 
     AnimationManager* animationManager = nullptr;
     CharacterAnimation* characterAnimator = nullptr;

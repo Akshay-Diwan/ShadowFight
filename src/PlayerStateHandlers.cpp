@@ -17,18 +17,50 @@ bool PlayerState::isAnimationFinished() const {
     return animationManager && !animationManager->isPlaying();
 }
 
-bool PlayerState::hasAttackKeyPress() const {
-    return window && (glfwGetKey(window, player.keySet[(int)InputAction::Punch]) == GLFW_PRESS
-     || glfwGetKey(window, player.keySet[(int)InputAction::Kick]) == GLFW_PRESS);
+bool PlayerState::hasAttackKeyPress(){
+    if (glfwGetKey(window, player.keySet[(int)InputAction::Punch]) == GLFW_PRESS && !pressedActions[(int)InputAction::Punch]){
+        pressedActions[(int)InputAction::Punch] = true; return true;
+    }
+    if(glfwGetKey(window, player.keySet[(int)InputAction::Kick]) == GLFW_PRESS && !pressedActions[(int)InputAction::Kick]){
+        pressedActions[(int)InputAction::Kick] = true; return true;
+    }
+    return false;
+}
+bool PlayerState::hasMoveKeyPress()
+{
+    bool anyPressed = false;
+
+    const int keys[] = {
+        (int)InputAction::Down,
+        (int)InputAction::Up,
+        (int)InputAction::Right,
+        (int)InputAction::Left
+    };
+
+    for (int key : keys)
+    {
+        if (glfwGetKey(window, player.keySet[key]) == GLFW_PRESS
+            && !pressedActions[key])
+        {
+            pressedActions[key] = true;
+            anyPressed = true;
+        }
+    }
+
+    return anyPressed;
 }
 
-bool PlayerState::hasMoveKeyPress() const {
-    return window && (glfwGetKey(window, player.keySet[(int)InputAction::Down]) == GLFW_PRESS 
-    || glfwGetKey(window, player.keySet[(int)InputAction::Right]) == GLFW_PRESS 
-    || glfwGetKey(window, player.keySet[(int)InputAction::Left]) == GLFW_PRESS ) ;
+void PlayerState::hasAnyKeyReleased()
+{
+    for (size_t i = 0; i < pressedActions.size(); i++)
+    {
+        if (glfwGetKey(window, player.keySet[i]) == GLFW_RELEASE)
+        {
+            pressedActions[i] = false;
+        }
+    }
 }
-
-bool PlayerState::hasAnyActionKeyPress() const {
+bool PlayerState::hasAnyActionKeyPress() {
     return hasAttackKeyPress() || hasMoveKeyPress();
 }
 
@@ -126,10 +158,10 @@ void PlayerState::handleMoving(bool isTransistion) {
     if (isTransistion) {
         const int Front  = player.towardsRight ? (int)InputAction::Right : (int)InputAction::Left;
         const int Back   = player.towardsRight ? (int)InputAction::Left  : (int)InputAction::Right;
-        const bool front = glfwGetKey(window, player.keySet[Front]) == GLFW_PRESS;
-        const bool back  = glfwGetKey(window, player.keySet[Back])  == GLFW_PRESS;
-        const bool up    = glfwGetKey(window, player.keySet[(int)InputAction::Up])   == GLFW_PRESS;
-        const bool down  = glfwGetKey(window, player.keySet[(int)InputAction::Down]) == GLFW_PRESS;
+        const bool front = pressedActions[(int)Front];
+        const bool back  = pressedActions[(int)Back];
+        const bool up    = pressedActions[(int)InputAction::Up];
+        const bool down  = pressedActions[(int)InputAction::Down];
 
         if      (back && up)    characterAnimator->setAnimation(AnimationState::BACK_FLIP);
         else if (back && down)  characterAnimator->setAnimation(AnimationState::BACK_ROLL);
