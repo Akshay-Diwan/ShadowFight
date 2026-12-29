@@ -19,10 +19,10 @@ bool PlayerState::isAnimationFinished() const {
 
 bool PlayerState::hasAttackKeyPress(){
     if (glfwGetKey(window, player.keySet[(int)InputAction::Punch]) == GLFW_PRESS && !pressedActions[(int)InputAction::Punch]){
-        pressedActions[(int)InputAction::Punch] = true; return true;
+        pressedActions[(int)InputAction::Punch] = true; lastPressTime[(int)InputAction::Punch] = glfwGetTime(); return true;
     }
     if(glfwGetKey(window, player.keySet[(int)InputAction::Kick]) == GLFW_PRESS && !pressedActions[(int)InputAction::Kick]){
-        pressedActions[(int)InputAction::Kick] = true; return true;
+        pressedActions[(int)InputAction::Kick] = true; lastPressTime[(int)InputAction::Kick] = glfwGetTime(); return true;
     }
     return false;
 }
@@ -43,12 +43,25 @@ bool PlayerState::hasMoveKeyPress()
             && !pressedActions[key])
         {
             pressedActions[key] = true;
+            lastPressTime[key] = glfwGetTime();
             anyPressed = true;
         }
     }
 
     return anyPressed;
 }
+bool PlayerState::isDoubleTapPunch() {
+    // std::cout << "check double punch " << std::endl;
+    if(glfwGetKey(window, player.keySet[(int)InputAction::Punch]) == GLFW_PRESS && !pressedActions[(int)InputAction::Punch]){
+        std::cout << "time difference: " << glfwGetTime() - lastPressTime[(int)InputAction::Punch] << std::endl;
+        if(glfwGetTime() - lastPressTime[(int)InputAction::Punch] < 0.5){
+            std::cout << "Double tap detected!" << std::endl;
+            pressedActions[(int)InputAction::Punch] = true;
+            return true;
+        }
+    }
+    return false;
+} 
 
 void PlayerState::hasAnyKeyReleased()
 {

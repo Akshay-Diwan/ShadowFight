@@ -7,7 +7,7 @@
 #include "Player.h"
 
 using PressedAction = std::array<bool, 6>; 
-
+using LastPressTime = std::array<double, 6>;
 class PlayerState{
     public:
     PlayerState(GLFWwindow* window, AnimationManager* animationManager, CharacterAnimation* characterAnimator, Player& player);
@@ -16,7 +16,8 @@ class PlayerState{
 
     private:
     // State transition handlers (state machine logic).
-    PressedAction pressedActions = {false, false, false, false, false};
+    PressedAction pressedActions = {false, false, false, false, false, false};
+    LastPressTime lastPressTime = {0, 0, 0, 0, 0, 0};
     void handleIdle(bool isTransistion);
     void handleBlock(bool isTransistion);
     void handleAttacking(bool isTransistion);
@@ -29,6 +30,7 @@ class PlayerState{
     void transitionTo(CharacterState nextState,bool direction);
     void stateHandler(bool isTransistion);
     bool isAnimationFinished() const;
+    bool isDoubleTapPunch();
     bool hasAttackKeyPress();
     bool hasMoveKeyPress();
     bool hasAnyActionKeyPress() ;

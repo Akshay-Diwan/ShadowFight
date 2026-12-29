@@ -27,6 +27,7 @@ const AnimationConfig animationConfigs[] = {
     { AnimationState::LOW_PUNCH,    "punch/low_punch.bin" },
     { AnimationState::UPPER_CUT,    "punch/upper_cut.bin" },
     { AnimationState::SPIN_PUNCH,   "punch/spinning_punch.bin" },
+    { AnimationState::DOUBLE_PUNCH, "punch/double_punch.bin"},
 
     // Kicks
     { AnimationState::KICK,             "kicks/kick.bin" },

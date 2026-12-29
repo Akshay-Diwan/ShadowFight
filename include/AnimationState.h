@@ -8,6 +8,7 @@ enum class AnimationState {
     LOW_PUNCH,
     UPPER_CUT,
     SPIN_PUNCH,
+    DOUBLE_PUNCH,
 
     KICK,
     FRONT_KICK,
