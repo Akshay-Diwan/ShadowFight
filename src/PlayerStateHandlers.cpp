@@ -47,9 +47,20 @@ bool PlayerState::hasMoveKeyPress()
             anyPressed = true;
         }
     }
-
     return anyPressed;
 }
+bool PlayerState::hasContinousMove() {
+    return pressedActions[(int)InputAction::Left] != pressedActions[(int)InputAction::Right]; 
+}
+bool PlayerState::hasMoveKeyPressIgnoreLeftRight(){
+        if(!hasMoveKeyPress()) return false;
+        if((pressedActions[(int)InputAction::Left] || pressedActions[(int)InputAction::Right]) &&
+         !(pressedActions[(int)InputAction::Down] || pressedActions[(int)InputAction::Up])){
+            return false;
+         }
+         return true;
+}
+
 bool PlayerState::isDoubleTapPunch() {
     // std::cout << "check double punch " << std::endl;
     if(glfwGetKey(window, player.keySet[(int)InputAction::Punch]) == GLFW_PRESS && !pressedActions[(int)InputAction::Punch]){
@@ -116,7 +127,15 @@ void PlayerState::transitionTo(CharacterState nextState, bool direction) {
     player.towardsRight = direction;
     stateHandler(true);
 }
-
+void PlayerState::transitionTo(CharacterState nextState, bool direction, bool isTransistion){
+        if (isTransistion) {
+            player.state = nextState;
+            player.towardsRight = direction;
+            stateHandler(true);
+            return;
+    }
+    stateHandler(false);
+}
 void PlayerState::handleIdle(bool isTransistion) {
     // Active IDLE behavior (no state transitions here).
     

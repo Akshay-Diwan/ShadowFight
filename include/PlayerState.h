@@ -28,13 +28,18 @@ class PlayerState{
     void handleDirectionChange(bool isTransistion);
     // Transition helpers.
     void transitionTo(CharacterState nextState,bool direction);
+    void transitionTo(CharacterState nextState, bool direction, bool isTransistion);
     void stateHandler(bool isTransistion);
     bool isAnimationFinished() const;
     bool isDoubleTapPunch();
+    bool isDoubleTapMove();
     bool hasAttackKeyPress();
     bool hasMoveKeyPress();
+    bool hasMoveKeyPressIgnoreLeftRight();
+    bool hasContinousMove();
     bool hasAnyActionKeyPress() ;
     void hasAnyKeyReleased();
+    
 
 
     AnimationManager* animationManager = nullptr;

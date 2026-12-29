@@ -21,7 +21,8 @@ void PlayerState::updateState(bool direction, bool isAttacked) {
         if (hp == 0){ transitionTo(CharacterState::KO, direction); }
         else if (isAttacked){ transitionTo(CharacterState::BLOCK, direction); }
         else if (hasAttackKeyPress()) { transitionTo(CharacterState::ATTACKING, direction); }
-        else if (hasMoveKeyPress()) { transitionTo(CharacterState::MOVING, direction);}
+        else if (hasMoveKeyPress() || hasContinousMove()) { transitionTo(CharacterState::MOVING, direction);}
+        // else if (hasContinousMove()) {}
     }  
     else if (player.state == CharacterState::ATTACKING || player.state == CharacterState::MOVING || player.state == CharacterState::BEING_ATTACKED || player.state == CharacterState::FALLEN) {
         if (isAttacked) {
@@ -33,6 +34,12 @@ void PlayerState::updateState(bool direction, bool isAttacked) {
         ){
             // characterAnimator->setIdleFrame(player.currentRelFrame);
             characterAnimator->setAnimation(AnimationState::DOUBLE_PUNCH);
+        }
+        if(player.state == CharacterState::MOVING &&
+            (player.animationState == AnimationState::MOVE_FRONT || player.animationState == AnimationState::MOVE_BACK)
+        ){
+            if (hasAttackKeyPress()) { transitionTo(CharacterState::ATTACKING, direction); }
+            else if (hasMoveKeyPressIgnoreLeftRight()) { transitionTo(CharacterState::MOVING, direction, true);}
         }
     }
     stateHandler(false);
