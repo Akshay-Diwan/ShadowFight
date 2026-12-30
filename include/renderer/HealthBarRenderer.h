@@ -1,15 +1,17 @@
 #pragma once
 
+#include <algorithm>
 #include <chrono>
 #include <string>
 #include <glad/gl.h>
 #include <glm/glm.hpp>
-#include "renderer/Shader.h"
+#include "Shader.h"
 
 class HealthBarRenderer
 {
 public:
-    explicit HealthBarRenderer(const std::string& playerImagePath);
+    // mirrored = true anchors the HUD to the top-right, for the opposite player
+    explicit HealthBarRenderer(const std::string& playerImagePath, bool mirrored = false);
     ~HealthBarRenderer();
 
     HealthBarRenderer(const HealthBarRenderer&) = delete;
@@ -19,10 +21,12 @@ public:
     void render(int health);
 
     // Optional extras
-    void setPosition(float x, float y) { position = {x, y}; }   // pixels from top-left
+    void setPosition(float x, float y) { position = {x, y}; }   // pixels from top corner
     void setScale(float s) { scale = s; }
     void setRoundsWon(int rounds) { roundsWon = rounds; }       // 0..2
     void setName(const std::string& name, const std::string& ttfPath);
+    void setPortraitZoom(float z) { portraitZoom = std::max(0.01f, z); } // >1 zooms into the portrait
+    void setPortraitCenter(float u, float v) { uvCenter = {u, v}; }       // texture-space focus point, 0..1
 
 private:
     void drawBar(const glm::mat4& proj, float x, float y, float w, float h,
@@ -39,10 +43,14 @@ private:
     GLuint portraitTex = 0, fontTex = 0;
     GLsizei textVertexCount = 0;
 
-    glm::vec3 uvScale{1.0f};
+    glm::vec2 uvScale{1.0f};
+    glm::vec2 uvCenter{0.5f, 0.5f};
+    float portraitZoom = 1.0f;
     glm::vec2 position{20.0f, 20.0f};
     float scale = 1.0f;
     int roundsWon = 0;
+    bool mirrored = false;
+    float textWidth = 0.0f;
 
     float trail = 1.0f;   // lagging "damage" bar
     std::chrono::steady_clock::time_point lastTime;

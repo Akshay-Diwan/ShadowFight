@@ -15,7 +15,11 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
 glViewport(0, 0, width, height);
 }
-
+void defaultDamageMap(Player& player){
+    player.damageMap[AnimationState::PUNCH] = 10;
+    player.damageMap[AnimationState::KICK] = 15;
+    player.damageMap[AnimationState::HEAVY_PUNCH] = 20;
+}
 int main()
 {
     std::map<AnimationState, std::pair<AnimationState, AnimationState>> attackDefenseMap;
@@ -70,8 +74,9 @@ int main()
     AttackDefenseMap::GetInstance().PopulateAnimationSystem();
     
     BackgroundRenderer bgRenderer;
-    HealthBarRenderer healthbarRenderer("C:/Users/AKSHAY/Desktop/ShadowFight/assets/shadow.png");
-    healthbarRenderer.setScale(1.0f);
+    HealthBarRenderer healthbarRenderer1("C:/Users/AKSHAY/Desktop/ShadowFight/assets/shadow.png");
+    HealthBarRenderer healthbarRenderer2("C:/Users/AKSHAY/Desktop/ShadowFight/assets/shadow.png", true);
+
     Player player1(capsules);
     player1.playerPosition.rootOffset = -231.845f;
     player1.playerPosition.absPosition = -231.845f;
@@ -87,6 +92,8 @@ int main()
     player2.playerPosition.absPosition = 231.845f;
     player2.towardsRight = false;
     player2.keySet = PLAYER_2_KEYS;
+    defaultDamageMap(player1);
+    defaultDamageMap(player2);
 
     AnimationManager animationManager2;
     CharacterAnimation playerAnimation2(window, &animationManager2, player2);
@@ -111,8 +118,8 @@ int main()
         if(response.beingAttacked == &player1) playerState1.attackedBy = player2.animationState;
         if(response.beingAttacked == &player2) playerState2.attackedBy = player1.animationState;
         
-        playerState1.updateState(player2.playerPosition.rootOffset > player1.playerPosition.rootOffset, response.beingAttacked == &player1);
-        playerState2.updateState(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset, response.beingAttacked == &player2);
+        playerState1.updateState(player2.playerPosition.rootOffset > player1.playerPosition.rootOffset, response.beingAttacked == &player1, response.damage);
+        playerState2.updateState(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset, response.beingAttacked == &player2, response.damage);
         playerAnimation1.updateFrame();
         playerAnimation2.updateFrame();
         game.calculateAlpha();
@@ -125,13 +132,15 @@ int main()
             player1.idleFrame,
             player1
         );
+        
         playerAnimation2.getRenderer()->renderFrame(
             player2.currentRelFrame,
             skeleton,
             player2.idleFrame,
             player2
         );
-        healthbarRenderer.render(player1.hp);
+        healthbarRenderer1.render(player1.hp);
+        healthbarRenderer2.render(player2.hp);
 
         glfwSwapBuffers(window);
         glfwPollEvents();

@@ -143,14 +143,10 @@ void PlayerState::handleIdle(bool isTransistion) {
 
 void PlayerState::handleBlock(bool isTransistion) {
     if(isTransistion){
-        AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, false, false});
+        AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, true, false});
         characterAnimator->setAnimation(newState);
-        // if(attackedBy == AnimationState::HEAVY_PUNCH){
-        //     characterAnimator->setAnimation(AnimationState::)
-        // }
+        player.hp -= (damage - 5);
     }
-    
-    // Active BLOCK behavior while block animation/state is active.
 }
 void PlayerState::handleDirectionChange(bool isTransistion){
     if(isTransistion){
@@ -211,6 +207,7 @@ void PlayerState::handleBeingAttacked(bool isTransistion) {
     if(isTransistion){
         AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, false, false});
         characterAnimator->setIdleFrame(nullptr);
+        player.hp -= (damage);
         characterAnimator->setAnimation(newState);
     }
 }

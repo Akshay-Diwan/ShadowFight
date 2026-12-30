@@ -26,10 +26,11 @@ namespace
     constexpr float NAME_PX   = 30.0f;
 }
 
-HealthBarRenderer::HealthBarRenderer(const std::string& playerImagePath)
+HealthBarRenderer::HealthBarRenderer(const std::string& playerImagePath, bool mirrored)
     : barShader("hud_bar"),
       portraitShader("hud_portrait"),
       textShader("hud_text"),
+      mirrored(mirrored),
       lastTime(std::chrono::steady_clock::now())
 {
     // Unit quad, (0,0) = top-left
@@ -50,8 +51,12 @@ HealthBarRenderer::HealthBarRenderer(const std::string& playerImagePath)
     if (!pixels)
         throw std::runtime_error("Failed to load player image: " + playerImagePath);
 
-    // Center-crop non-square images
-    uvScale = { std::min(1.0f, float(h) / w), std::min(1.0f, float(w) / h), 0.0f };
+    // Aspect-preserving "cover": sample the largest centered square of the source
+    // so the circular portrait is filled without stretching.
+    const float imageAspect = float(w) / float(h);
+    uvScale = imageAspect > 1.0f
+        ? glm::vec2(1.0f / imageAspect, 1.0f)   // wide: crop left/right
+        : glm::vec2(1.0f, imageAspect);         // tall: crop top/bottom
 
     glGenTextures(1, &portraitTex);
     glBindTexture(GL_TEXTURE_2D, portraitTex);
@@ -100,6 +105,7 @@ void HealthBarRenderer::setName(const std::string& name, const std::string& ttfP
             x0, y0, q.s0, q.t0,   x1, y0, q.s1, q.t0,   x1, y1, q.s1, q.t1,
             x0, y0, q.s0, q.t0,   x1, y1, q.s1, q.t1,   x0, y1, q.s0, q.t1 });
     }
+    textWidth = penX * k;
     textVertexCount = static_cast<GLsizei>(verts.size() / 4);
 
     if (!fontTex) glGenTextures(1, &fontTex);
@@ -149,8 +155,11 @@ void HealthBarRenderer::render(int health)
     GLint vp[4];
     glGetIntegerv(GL_VIEWPORT, vp);
     glm::mat4 proj = glm::ortho(0.0f, float(vp[2]), float(vp[3]), 0.0f);
-    proj = glm::translate(proj, glm::vec3(position, 0.0f));
-    proj = glm::scale(proj, glm::vec3(scale, scale, 1.0f));
+    const float anchorX = mirrored ? vp[2] - position.x : position.x;
+    proj = glm::translate(proj, glm::vec3(anchorX, position.y, 0.0f));
+    const glm::mat4 textProj = glm::scale(proj, glm::vec3(scale, scale, 1.0f));
+    // Negative x scale flips bars and portrait (culling is already off)
+    proj = glm::scale(proj, glm::vec3(mirrored ? -scale : scale, scale, 1.0f));
 
     const glm::vec3 outline(0.08f, 0.05f, 0.04f);
     const glm::vec3 empty(0.17f, 0.11f, 0.10f);
@@ -175,7 +184,7 @@ void HealthBarRenderer::render(int health)
         drawBar(proj, x, ROUND_Y, segW, ROUND_H, won ? orangeTop : empty, won ? orangeBot : empty);
     }
 
-    if (textVertexCount > 0) drawName(proj);
+    if (textVertexCount > 0) drawName(textProj);   // never mirrored
     drawPortrait(proj);   // last, so it covers the bar starts
 
     glBindVertexArray(0);
@@ -205,7 +214,12 @@ void HealthBarRenderer::drawPortrait(const glm::mat4& proj)
     portraitShader.setMat4("uProjection", proj);
     portraitShader.setVec3("uPos", 0.0f, 0.0f, 0.0f);
     portraitShader.setVec3("uSize", 2 * RADIUS, 2 * RADIUS, 0.0f);
-    portraitShader.setVec3("uUvScale", uvScale.x, uvScale.y, 0.0f);
+    // Zoom shrinks the sampled window; clamp its center so it never leaves the image.
+    const glm::vec2 scale = uvScale / portraitZoom;
+    const glm::vec2 half = scale * 0.5f;
+    const glm::vec2 center = glm::clamp(uvCenter, half, glm::vec2(1.0f) - half);
+    portraitShader.setVec3("uUvScale", scale.x, scale.y, 0.0f);
+    portraitShader.setVec3("uUvCenter", center.x, center.y, 0.0f);
     portraitShader.setInt("uImage", 0);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, portraitTex);
@@ -222,7 +236,7 @@ void HealthBarRenderer::drawName(const glm::mat4& proj)
     glBindTexture(GL_TEXTURE_2D, fontTex);
     glBindVertexArray(textVAO);
 
-    const float x = 160.0f, baseline = 42.0f;
+    const float x = mirrored ? -(160.0f + textWidth) : 160.0f, baseline = 42.0f;
     textShader.setVec3("uOffset", x + 2, baseline + 2, 0.0f);   // shadow
     textShader.setVec3("uColor", 0.1f, 0.05f, 0.03f);
     glDrawArrays(GL_TRIANGLES, 0, textVertexCount);

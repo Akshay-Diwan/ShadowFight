@@ -11,11 +11,12 @@ using LastPressTime = std::array<double, 6>;
 class PlayerState{
     public:
     PlayerState(GLFWwindow* window, AnimationManager* animationManager, CharacterAnimation* characterAnimator, Player& player);
-    void updateState(bool direction, bool isAttacked);
+    void updateState(bool direction, bool isAttacked, int damage);
     AnimationState attackedBy = AnimationState::IDLE;
 
     private:
     // State transition handlers (state machine logic).
+    int damage = 0;
     PressedAction pressedActions = {false, false, false, false, false, false};
     LastPressTime lastPressTime = {0, 0, 0, 0, 0, 0};
     void handleIdle(bool isTransistion);

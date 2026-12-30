@@ -43,9 +43,10 @@ class Player{
     std::vector<Capsule> capsules;
     HitCapsule hitCapsule;
     std::vector<Capsule*> hurtCapsules;
+    std::map<AnimationState, int> damageMap;
     int lastDetectedmID = -1;
     private:
     void loadHitCapsules();
     void loadAnimationHitCap(AnimationState state, std::vector<mIDHash>  mIDList, std::vector<std::vector<std::vector<int>>> indexes);
-
+    
 };

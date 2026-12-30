@@ -48,13 +48,13 @@ void Game::calculateAlpha(){
 AttackSystemResponse Game::checkForAttacks(){
     if(player1.state == CharacterState::ATTACKING && attackSystem.detectAttack(player1, player2)){
         AttackSystemResponse response = {
-            true, &player1, &player2
+            true, &player1, &player2, player1.damageMap[player1.animationState]
         };
         return response;
     }
     if(player2.state == CharacterState::ATTACKING && attackSystem.detectAttack(player2, player1)){
         AttackSystemResponse response = {
-            true, &player2, &player1
+            true, &player2, &player1, player2.damageMap[player2.animationState]
         };
         return response;
     }
