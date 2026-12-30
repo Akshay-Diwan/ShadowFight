@@ -10,7 +10,6 @@ int HitCapsule::getmID(AnimationState state, int frameNo){
     std::vector<mIDHash>& mIDList = AnimationMIDmap[state];
     for(mIDHash& hash : mIDList){
         if(frameNo >= hash.l && frameNo <= hash.h){
-            std::cout << "frameNo: " << frameNo << " hash ID: " << hash.mID << std::endl;
             return hash.mID;
         }
     }

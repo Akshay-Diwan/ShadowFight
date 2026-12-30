@@ -8,7 +8,7 @@
 #include "Game.h"
 #include "KeyMap.h"
 #include "AttackDefenseMap.h"
-
+#include "renderer/HealthBarRenderer.h"
 
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
@@ -70,6 +70,8 @@ int main()
     AttackDefenseMap::GetInstance().PopulateAnimationSystem();
     
     BackgroundRenderer bgRenderer;
+    HealthBarRenderer healthbarRenderer("C:/Users/AKSHAY/Desktop/ShadowFight/assets/shadow.png");
+    healthbarRenderer.setScale(1.0f);
     Player player1(capsules);
     player1.playerPosition.rootOffset = -231.845f;
     player1.playerPosition.absPosition = -231.845f;
@@ -94,7 +96,6 @@ int main()
     }
     
     Game game(player1, player2);
-    // game.player1 = player;
     Skeleton skeleton;
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     while (!glfwWindowShouldClose(window))
@@ -103,30 +104,19 @@ int main()
             GL_COLOR_BUFFER_BIT |
             GL_DEPTH_BUFFER_BIT
         );
-        // if(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset){
-        //     std::cout << "p1 > p2" << std::endl;
-        //     player1.towardsRight = false; player2.towardsRight = true;
-        // }
-        // else if(player1.playerPosition.rootOffset < player2.playerPosition.rootOffset){
-        //     std::cout << "p1 < p2" << std::endl;
-        //     player1.towardsRight = true; player2.towardsRight = false;
-        // }
         AttackSystemResponse response = game.checkForAttacks();
         if(response.attacking) {
             std::cout << "Attack detected!" << std::endl;
         }
         if(response.beingAttacked == &player1) playerState1.attackedBy = player2.animationState;
         if(response.beingAttacked == &player2) playerState2.attackedBy = player1.animationState;
-
+        
         playerState1.updateState(player2.playerPosition.rootOffset > player1.playerPosition.rootOffset, response.beingAttacked == &player1);
         playerState2.updateState(player1.playerPosition.rootOffset > player2.playerPosition.rootOffset, response.beingAttacked == &player2);
         playerAnimation1.updateFrame();
         playerAnimation2.updateFrame();
         game.calculateAlpha();
-        // std::cout << player1.playerPosition.absPosition << std::endl;
-        // std::cout << "Z : " <<  player1.idleFrame.nodes[18].z << std::endl;
-        // std::cout << "player1: " << player1.playerPosition.absPosition << std::endl;
-        // std::cout << "player2: " << player2.playerPosition.absPosition << std::endl;
+
         bgRenderer.render(player1.playerPosition.delta, 1.0f - player1.alphaM);
         
         playerAnimation1.getRenderer()->renderFrame(
@@ -141,6 +131,8 @@ int main()
             player2.idleFrame,
             player2
         );
+        healthbarRenderer.render(player1.hp);
+
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
