@@ -30,7 +30,7 @@ void PlayerState::updateState(bool direction, bool isAttacked) {
         }
         if(player.state == CharacterState::ATTACKING && 
             isDoubleTapPunch() &&
-            (player.animationState == AnimationState::PUNCH || player.animationState == AnimationState::HEAVY_PUNCH)
+            (player.animationState == AnimationState::HEAVY_PUNCH)
         ){
             // characterAnimator->setIdleFrame(player.currentRelFrame);
             characterAnimator->setAnimation(AnimationState::DOUBLE_PUNCH);

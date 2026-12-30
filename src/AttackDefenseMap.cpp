@@ -12,7 +12,7 @@ void AttackDefenseMap::PopulateAnimationSystem()
 
     map[
         { AnimationState::PUNCH, false, false }
-    ] = AnimationState::HIGH_HIT_SHORT;
+    ] = AnimationState::HIGH_HIT;
 
     map[
         { AnimationState::KICK, true, false }

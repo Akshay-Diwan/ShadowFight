@@ -210,15 +210,8 @@ void PlayerState::handleBeingAttacked(bool isTransistion) {
     // Active BEING_ATTACKED behavior while hit reaction is active.
     if(isTransistion){
         AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, false, false});
+        characterAnimator->setIdleFrame(nullptr);
         characterAnimator->setAnimation(newState);
-    }
-    if (isAnimationFinished()) {
-        // End checkpoint reached: evaluate isFallen?
-        if (isFallen) {
-            transitionTo(CharacterState::FALLEN, player.towardsRight);
-        } else {
-            transitionTo(CharacterState::IDLE, player.towardsRight);
-        }  
     }
 }
 void PlayerState::handleFallen(bool isTransistion) {

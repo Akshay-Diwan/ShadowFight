@@ -17,7 +17,7 @@ void Player::loadHitCapsules(){
 
     //Punch
     mIDList = {
-        {0, 20, 0}
+        {6, 7, 0}
     };
     capsuleIndexes = {
         {
@@ -40,6 +40,9 @@ void Player::loadHitCapsules(){
     id.clear();
     id.push_back(capsuleIndexes);
     loadAnimationHitCap(AnimationState::PUNCH, mIDList, id);
+    mIDList = {
+        {4, 18, 0}
+    };
     loadAnimationHitCap(AnimationState::HEAVY_PUNCH, mIDList, id);
 
 

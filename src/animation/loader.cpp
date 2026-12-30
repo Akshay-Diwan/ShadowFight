@@ -192,6 +192,7 @@ Animation loadAnimation(const std::string& filename, const AnimationFrame& idleF
             animationFrame.nodes[node].x -= xBias;
             animationFrame.nodes[node].y -= yBias;
         }
+        animationFrame.frameNo = frame;
         animation.frames.push_back(std::move(animationFrame));
     }
     // std::cout << "Coordinates : " << "\n"  

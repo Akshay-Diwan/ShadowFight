@@ -30,6 +30,8 @@ enum class AnimationState {
 
     HIGH_HIT,
     MIDDLE_HIT,
-    HIGH_HIT_SHORT
+    HIGH_HIT_SHORT,
+    SWEEP_HIT,
+    
 
 };

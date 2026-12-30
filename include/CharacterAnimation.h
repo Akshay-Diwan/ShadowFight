@@ -49,11 +49,13 @@ const AnimationConfig animationConfigs[] = {
     // Defense
     { AnimationState::HIGH_BLOCK,  "block/high_block.bin" },
     { AnimationState::MIDDLE_BLOCK, "block/middle_block.bin"},
+    // { AnimationState::}
 
     // Hit
     { AnimationState::HIGH_HIT,  "hit/high_hit.bin" },
     { AnimationState::MIDDLE_HIT, "hit/middle_hit.bin"},
-    { AnimationState::HIGH_HIT_SHORT, "hit/high_hit_short.bin"}
+    { AnimationState::HIGH_HIT_SHORT, "hit/high_hit_short.bin"},
+    // { AnimationState::}
 
 };
 
