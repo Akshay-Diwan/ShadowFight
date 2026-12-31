@@ -12,6 +12,7 @@ Shader::Shader(const std::string& shaderName){
 
 std::string Shader::readFile(const std::string& path)
 {
+    std::cout << "Inside read file function" << std::endl;
     std::ifstream file(path);
 
     if (!file.is_open())
@@ -23,6 +24,7 @@ std::string Shader::readFile(const std::string& path)
 
     std::stringstream buffer;
     buffer << file.rdbuf();
+    std::cout << "read function success" << std::endl;
 
     return buffer.str();
 }

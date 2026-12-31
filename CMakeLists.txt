@@ -47,3 +47,15 @@ target_link_libraries(ShadowFight PRIVATE
     assimp::assimp
     glm::glm
 )
+
+install(TARGETS ShadowFight
+    RUNTIME DESTINATION bin
+)
+
+install(DIRECTORY assets/
+    DESTINATION bin/assets
+)
+
+install(DIRECTORY shaders/
+    DESTINATION bin/shaders
+)

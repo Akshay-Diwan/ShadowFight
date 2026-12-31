@@ -6,50 +6,61 @@
 #include "algorithm"
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
-
+#include "Asset.h"
 
 BackgroundRenderer::BackgroundRenderer()
     : bgShader("background")
 {
+    std::cout << "[BG] Shader initialized\n";
+
     setupQuad();
+    std::cout << "[BG] Quad initialized\n";
+
     projection = glm::ortho(
-        0.0f,
-        1280.0f,
-        0.0f,
-        720.0f,
-        -1.0f,
-        1.0f
+        0.0f, 1280.0f,
+        0.0f, 720.0f,
+        -1.0f, 1.0f
     );
+
+    std::cout << "[BG] Loading layer 1\n";
+    auto path = getAssetPath("dojo_bg.png");
+
+    std::cout << "[BG] Resolved path: "
+          << path.string() << std::endl;
+
+    std::cout << "[BG] File exists: "
+          << std::filesystem::exists(path) << std::endl;
     addLayer(
-        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_bg.png",
-        {0, 0},
-        {2164, 720},
-        1.0f,
-        0.0f   
+        getAssetPath("dojo_bg.png").string(),
+        {0, 0}, {2164, 720},
+        1.0f, 0.0f
     );
+
+    std::cout << "[BG] Loading layer 2\n";
+
     addLayer(
-        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer2.png",
-        {0, 0},
-        {2164, 720},
-        1.0f,
-        1.0f
+        getAssetPath("dojo_atlas_layer2.png").string(),
+        {0, 0}, {2164, 720},
+        1.0f, 1.0f
     );
+
+    std::cout << "[BG] Loading layer 3\n";
+
     addLayer(
-        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer3_bar_left.png",
-        {103, 0},
-        {103,720},
-        1.0f,
-        1.0f
+        getAssetPath("dojo_atlas_layer3_bar_left.png").string(),
+        {103, 0}, {103, 720},
+        1.0f, 1.0f
     );
+
+    std::cout << "[BG] Loading layer 4\n";
+
     addLayer(
-        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/dojo_atlas_layer3_floor.png",
-        {170, 0},
-        {2164,110},
-        1.0f,
-        1.0f,
-        true
+        getAssetPath("dojo_atlas_layer3_floor.png").string(),
+        {170, 0}, {2164, 110},
+        1.0f, 1.0f, true
     );
-    
+
+    std::cout << "[BG] Constructor completed\n";
 }
 
 BackgroundRenderer::~BackgroundRenderer()

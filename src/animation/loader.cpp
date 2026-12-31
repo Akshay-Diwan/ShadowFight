@@ -7,6 +7,7 @@
 #include "iostream"
 #include <glm/glm.hpp>
 #include "Boundary.h"
+#include "Asset.h"
 
 // float yBias = 65.0f;
 // float xBias = -231.845f; //To subtract Blender offset of 231.845
@@ -14,7 +15,7 @@
 AnimationFrame loadInitialIdleFrame(float playerOffset)
 {
     std::ifstream file(
-        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/animations/move_front.bin",
+        getAssetPath("animations/move_front.bin").string(),
         std::ios::binary
     );
 

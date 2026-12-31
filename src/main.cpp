@@ -9,7 +9,7 @@
 #include "KeyMap.h"
 #include "AttackDefenseMap.h"
 #include "renderer/HealthBarRenderer.h"
-
+#include "Asset.h"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
@@ -87,10 +87,13 @@ int main()
     AttackDefenseMap::GetInstance().PopulateAnimationSystem();
     
     BackgroundRenderer bgRenderer;
-    HealthBarRenderer healthbarRenderer1("C:/Users/AKSHAY/Desktop/ShadowFight/assets/shadow.png");
-    healthbarRenderer1.setName("Chandransh", "C:/Users/AKSHAY/Desktop/ShadowFight/assets/font.TTF");
-    HealthBarRenderer healthbarRenderer2("C:/Users/AKSHAY/Desktop/ShadowFight/assets/shadow.png", true);
-    healthbarRenderer2.setName("Aniket", "C:/Users/AKSHAY/Desktop/ShadowFight/assets/font.TTF");
+    std::cout << "Created bgRenderer" << std::endl;
+    HealthBarRenderer healthbarRenderer1(getAssetPath("shadow.png").string());
+    std::cout << "Created healthRenderer1" << std::endl;
+    healthbarRenderer1.setName("Chandransh", getAssetPath("font.TTF").string());
+    HealthBarRenderer healthbarRenderer2(getAssetPath("shadow.png").string(), true);
+    std::cout << "Created healthRenderer2" << std::endl;
+    healthbarRenderer2.setName("Aniket", getAssetPath("font.TTF").string());
 
 
     Player player1(capsules);
@@ -98,9 +101,12 @@ int main()
     player1.playerPosition.absPosition = -231.845f;
     player1.towardsRight = true;
     player1.keySet = PLAYER_1_KEYS;
-    
+    std::cout << "Created player1" << std::endl;
     AnimationManager animationManager1;
+    std::cout << "Created animationManager1" << std::endl;
+
     CharacterAnimation playerAnimation1(window, &animationManager1, player1);
+    std::cout << "Created playerAnimation1" << std::endl;
     PlayerState playerState1(window, &animationManager1, &playerAnimation1, player1);
     
     Player player2(capsules);
@@ -113,6 +119,8 @@ int main()
 
     AnimationManager animationManager2;
     CharacterAnimation playerAnimation2(window, &animationManager2, player2);
+    std::cout << "Created playerAnimation2" << std::endl;
+
     PlayerState playerState2(window, &animationManager2, &playerAnimation2, player2);
     for(Capsule* capsule : player1.hurtCapsules){
         std::cout << (*capsule).edgeName << std::endl;
@@ -121,6 +129,8 @@ int main()
     Game game(player1, player2);
     Skeleton skeleton;
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+    std::cout << "Starting loop!" << std::endl;
+
     while (!glfwWindowShouldClose(window))
     {
         glClear(

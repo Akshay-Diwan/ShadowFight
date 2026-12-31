@@ -5,6 +5,7 @@
 #include "AnimationState.h"
 #include "algorithm"
 #include "Boundary.h"
+#include "Asset.h"
 CharacterAnimation::CharacterAnimation(GLFWwindow* window, AnimationManager* animationManager, Player& player)
 : 
 window(window),
@@ -12,6 +13,7 @@ animationManager(animationManager),
 player(player)
 {
     player.idleFrame = loadInitialIdleFrame(player.playerPosition.rootOffset);
+    std::cout << "Loaded Intial frame " << std::endl;
     loadPlayerAnimations();
     
     idleRelFrame = animationMap[AnimationState::KICK].frames[0];
@@ -21,6 +23,7 @@ player(player)
           << std::endl;
           
     std::cout << skeleton.bones.size() << std::endl;
+    std::cout << "Done Loading!" << std::endl;
     if (!renderer.initialize(player.idleFrame, skeleton, player))
     {
         std::cerr << "Renderer initialization failed\n";
@@ -125,13 +128,11 @@ void CharacterAnimation::handleACTIVE(){
 }
 
 void CharacterAnimation::loadPlayerAnimations() {
-    const std::string assetPath =
-        "C:/Users/AKSHAY/Desktop/ShadowFight/assets/animations/";
-
     for (const auto& config : animationConfigs) {
-
-        std::string fullPath = assetPath + config.filename;
-
+        std::string ani = "animations/";
+        std::string result = ani + config.filename;
+        std::string fullPath = getAssetPath(result).string();
+        std::cout << fullPath << std::endl;
         Animation animation = loadAnimation(
             fullPath,
             player.idleFrame,
