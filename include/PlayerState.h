@@ -49,6 +49,5 @@ class PlayerState{
     GLFWwindow* window = nullptr;
 
     // Conditions evaluated by the state machine.
-    int hp = 100;
     bool isFallen = false;
 };

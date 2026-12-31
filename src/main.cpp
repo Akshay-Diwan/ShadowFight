@@ -22,8 +22,6 @@ void defaultDamageMap(Player& player){
 }
 int main()
 {
-    std::map<AnimationState, std::pair<AnimationState, AnimationState>> attackDefenseMap;
-    attackDefenseMap[AnimationState::KICK] = {AnimationState::HIGH_BLOCK, AnimationState::HIGH_BLOCK};
     if (!glfwInit())
     {
         std::cerr << "Failed to initialize GLFW\n";
@@ -75,7 +73,10 @@ int main()
     
     BackgroundRenderer bgRenderer;
     HealthBarRenderer healthbarRenderer1("C:/Users/AKSHAY/Desktop/ShadowFight/assets/shadow.png");
+    healthbarRenderer1.setName("Chandransh", "C:/Users/AKSHAY/Desktop/ShadowFight/assets/font.TTF");
     HealthBarRenderer healthbarRenderer2("C:/Users/AKSHAY/Desktop/ShadowFight/assets/shadow.png", true);
+    healthbarRenderer2.setName("Aniket", "C:/Users/AKSHAY/Desktop/ShadowFight/assets/font.TTF");
+
 
     Player player1(capsules);
     player1.playerPosition.rootOffset = -231.845f;

@@ -13,6 +13,10 @@ void AttackDefenseMap::PopulateAnimationSystem()
     map[
         { AnimationState::PUNCH, false, false }
     ] = AnimationState::HIGH_HIT;
+    
+    map[
+        { AnimationState::PUNCH, false, true }
+    ] = AnimationState::HIGH_HIT_FALL;
 
     map[
         { AnimationState::KICK, true, false }
@@ -23,11 +27,18 @@ void AttackDefenseMap::PopulateAnimationSystem()
     ] = AnimationState::HIGH_HIT;
 
     map[
+        { AnimationState::KICK, false, true }
+    ] = AnimationState::HIGH_HIT_FALL;
+
+    map[
         {AnimationState::HEAVY_PUNCH, true, false}
     ] = AnimationState::MIDDLE_BLOCK;
     map[
         {AnimationState::HEAVY_PUNCH, false, false}
     ] = AnimationState::MIDDLE_HIT;
+    map[
+        {AnimationState::HEAVY_PUNCH, false, true}
+    ] = AnimationState::MIDDLE_HIT_FALL;
 }
 
 

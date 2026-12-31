@@ -108,8 +108,9 @@ void PlayerState::stateHandler(bool isTransistion){
         if(player.state == CharacterState::ATTACKING) {
             player.lastDetectedmID = -1;
         }
+        if(player.state == CharacterState::KO) return;
         characterAnimator->setIdleFrame(nullptr);
-        if (hp == 0) {
+        if (player.hp == 0) {
             transitionTo(CharacterState::KO, player.towardsRight);
         } else {
             transitionTo(CharacterState::IDLE, player.towardsRight);
@@ -145,7 +146,8 @@ void PlayerState::handleBlock(bool isTransistion) {
     if(isTransistion){
         AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, true, false});
         characterAnimator->setAnimation(newState);
-        player.hp -= (damage - 5);
+        player.hp = std::max(player.hp - (damage - 5), 0);
+
     }
 }
 void PlayerState::handleDirectionChange(bool isTransistion){
@@ -205,9 +207,15 @@ void PlayerState::handleMoving(bool isTransistion) {
 void PlayerState::handleBeingAttacked(bool isTransistion) {
     // Active BEING_ATTACKED behavior while hit reaction is active.
     if(isTransistion){
+
+        player.hp = std::max(player.hp - damage, 0);
         AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, false, false});
+        if(player.hp <= 0){
+            std::cout << "HP : 0 detected!";
+            newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, false, true});
+        }
         characterAnimator->setIdleFrame(nullptr);
-        player.hp -= (damage);
+
         characterAnimator->setAnimation(newState);
     }
 }
@@ -216,5 +224,9 @@ void PlayerState::handleFallen(bool isTransistion) {
 }
 
 void PlayerState::handleKO(bool isTransistion) {
+    if(isTransistion){
+        characterAnimator->setIdleFrame(nullptr);
+        characterAnimator->setAnimation(AnimationState::LOSE);
+    }
     // Active KO behavior (terminal state).
 }

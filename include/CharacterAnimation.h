@@ -55,6 +55,11 @@ const AnimationConfig animationConfigs[] = {
     { AnimationState::HIGH_HIT,  "hit/high_hit.bin" },
     { AnimationState::MIDDLE_HIT, "hit/middle_hit.bin"},
     { AnimationState::HIGH_HIT_SHORT, "hit/high_hit_short.bin"},
+
+    { AnimationState::HIGH_HIT_FALL,  "hit/high_hit_fall.bin" },
+    { AnimationState::MIDDLE_HIT_FALL, "hit/middle_hit_fall.bin"},
+
+    {AnimationState::LOSE, "lose_1.bin"}
     // { AnimationState::}
 
 };
