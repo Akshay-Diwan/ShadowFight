@@ -26,6 +26,7 @@ void PlayerState::updateState(bool direction, bool isAttacked, int damage) {
     }  
     else if (player.state == CharacterState::ATTACKING || player.state == CharacterState::MOVING || player.state == CharacterState::BEING_ATTACKED || player.state == CharacterState::FALLEN) {
         if (isAttacked) {
+            this->damage = damage; 
             transitionTo(CharacterState::BEING_ATTACKED , direction);
         }
         if(player.state == CharacterState::ATTACKING && 

@@ -123,7 +123,7 @@ void Player::loadHitCapsules(){
     };
     loadAnimationHitCap(AnimationState::HEAVY_PUNCH, mIDList, id);
     mIDList = {
-        {11, 13, 0}
+        {10, 14, 0}
     };
     loadAnimationHitCap(AnimationState::UPPER_CUT, mIDList, id);
     capsuleIndexes = {
@@ -149,14 +149,14 @@ void Player::loadHitCapsules(){
         }
     };
     mIDList = {
-        {6, 8, 0}
+        {0, 14, 0}
     };
     id.clear();
     id.push_back(capsuleIndexes);
     loadAnimationHitCap(AnimationState::SPIN_PUNCH, mIDList, id);
 
     mIDList = {
-        {9, 10, 0}
+        {0, 20, 0}
     };
     id.clear();
     capsuleIndexes = {FOREARM_1, FOREARM_2};
