@@ -6,6 +6,7 @@
 #include <algorithm>
 #include "iostream"
 #include <glm/glm.hpp>
+#include "Boundary.h"
 
 // float yBias = 65.0f;
 // float xBias = -231.845f; //To subtract Blender offset of 231.845
@@ -83,10 +84,17 @@ AnimationFrame loadInitialIdleFrame(float playerOffset)
 
 AnimationFrame createAbsoluteFrame(const AnimationFrame& idleFrame, const float deltaOffset, const glm::vec3 offset){
     AnimationFrame absFrame;
+    float localXOffset = 0.0f;
+    if(idleFrame.nodes[18].x + deltaOffset - offset.x < GameBoundary::LEFT_BOUNDARY){
+        localXOffset = GameBoundary::LEFT_BOUNDARY - (idleFrame.nodes[18].x + deltaOffset - offset.x);
+    } 
+    else if(idleFrame.nodes[18].x + deltaOffset - offset.x > GameBoundary::RIGHT_BOUNDARY){
+        localXOffset = GameBoundary::RIGHT_BOUNDARY - (idleFrame.nodes[18].x + deltaOffset - offset.x);
+    } 
     absFrame.nodes.reserve(idleFrame.nodes.size());
     for(int i = 0; i < idleFrame.nodes.size(); i++){
         NodePosition position;
-        position.x = idleFrame.nodes[i].x + deltaOffset - offset.x;
+        position.x = idleFrame.nodes[i].x + deltaOffset - offset.x + localXOffset;
         position.y = idleFrame.nodes[i].y - offset.y;
         position.z = idleFrame.nodes[i].z - offset.z;
         

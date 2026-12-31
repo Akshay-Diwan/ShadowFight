@@ -3,6 +3,8 @@
 #include "iostream"
 #include "animation/AnimationManager.h"
 #include "AnimationState.h"
+#include "algorithm"
+#include "Boundary.h"
 CharacterAnimation::CharacterAnimation(GLFWwindow* window, AnimationManager* animationManager, Player& player)
 : 
 window(window),
@@ -43,7 +45,10 @@ void CharacterAnimation::setIdleFrame(const AnimationFrame* frame){
             //     }
             // }
             // else{
+                // player.playerPosition.rootOffset = (player.playerPosition.rootOffset + XdirectionMultiplier * player.currentRelFrame.nodes[18].x, , 
                 player.playerPosition.rootOffset += XdirectionMultiplier * player.currentRelFrame.nodes[18].x;
+                player.playerPosition.rootOffset = std::min(std::max(player.playerPosition.rootOffset, GameBoundary::LEFT_BOUNDARY), GameBoundary::RIGHT_BOUNDARY);
+                std::cout << "Root offset: " << player.playerPosition.rootOffset << std::endl;
             // }  
             // std::cout << "AlphaM" << player.alphaM << std::endl;
             player.idleFrame = createAbsoluteFrame(player.idleFrame, player.currentRelFrame.nodes[18].x * XdirectionMultiplier, glm::vec3(offset, 0, 0));
@@ -114,7 +119,7 @@ void CharacterAnimation::handleACTIVE(){
         player.playerPosition.delta = 0;
         player.currentRelFrame = idleRelFrame;
     }
-    player.playerPosition.absPosition = player.playerPosition.rootOffset +  (XdirectionMultiplier * player.currentRelFrame.nodes[18].x);
+    player.playerPosition.absPosition = std::min(GameBoundary::RIGHT_BOUNDARY, std::max(GameBoundary::LEFT_BOUNDARY, player.playerPosition.rootOffset +  (XdirectionMultiplier * player.currentRelFrame.nodes[18].x)));
         // glm::vec3 offset = glm::vec3(,0.0f, 0.0f);
     
 }
