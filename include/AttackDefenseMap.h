@@ -38,7 +38,7 @@ public:
 
     // Populate system
     void PopulateAnimationSystem();
-
+    void AddToMap(AnimationState attack_state, AnimationState block_state, AnimationState hit_state, AnimationState fall_state);
     // Retrieve animations
     const AnimationState getHandlingState(
         const ADKey& key

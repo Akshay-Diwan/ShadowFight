@@ -15,6 +15,10 @@ enum class AnimationState {
     SWEEP,
     SHORT_JUMP_KICK,
     BACK_KICK,
+    FRONT_JUMP_KICK,
+    AXE_JUMP_KICK,
+    REVERSE_DODGE_KICK,
+    DODGE_KICK,
 
     MOVE_BACK,
     MOVE_FRONT,
@@ -27,14 +31,23 @@ enum class AnimationState {
     
     HIGH_BLOCK,
     MIDDLE_BLOCK,
+    OVERHEAD_BLOCK,
+    SWEEP_BLOCK,
+    LOW_BLOCK,
 
     HIGH_HIT,
     MIDDLE_HIT,
+    OVERHEAD_HIT,
     HIGH_HIT_SHORT,
     SWEEP_HIT,
-
+    LOW_HIT,
+    SPIN_HIT,
+    
     HIGH_HIT_FALL,
     MIDDLE_HIT_FALL,
-    
+    OVERHEAD_HIT_FALL,
+    SWEEP_HIT_FALL,
+    SPIN_HIT_FALL,
+
     LOSE
 };

@@ -145,8 +145,11 @@ void PlayerState::handleIdle(bool isTransistion) {
 void PlayerState::handleBlock(bool isTransistion) {
     if(isTransistion){
         AnimationState newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, true, false});
-        characterAnimator->setAnimation(newState);
         player.hp = std::max(player.hp - (damage - 5), 0);
+        if(player.hp == 0){
+            newState = AttackDefenseMap::GetInstance().getHandlingState({attackedBy, false, true});
+        }
+        characterAnimator->setAnimation(newState);
 
     }
 }
@@ -175,11 +178,15 @@ void PlayerState::handleAttacking(bool isTransistion) {
             else            characterAnimator->setAnimation(AnimationState::PUNCH);
         }
         else if (kick) {
-            if      (front) characterAnimator->setAnimation(AnimationState::FRONT_KICK);
-            else if (down)  characterAnimator->setAnimation(AnimationState::SWEEP);
-            else if (back)  characterAnimator->setAnimation(AnimationState::BACK_KICK);
-            else if (up)    characterAnimator->setAnimation(AnimationState::SHORT_JUMP_KICK);
-            else            characterAnimator->setAnimation(AnimationState::KICK);
+            if      (back && up)    characterAnimator->setAnimation(AnimationState::AXE_JUMP_KICK);
+            else if (front && up)   characterAnimator->setAnimation(AnimationState::FRONT_JUMP_KICK);
+            else if (back && down)  characterAnimator->setAnimation(AnimationState::REVERSE_DODGE_KICK);
+            else if (front && down) characterAnimator->setAnimation(AnimationState::DODGE_KICK);
+            else if (front)         characterAnimator->setAnimation(AnimationState::FRONT_KICK);
+            else if (down)          characterAnimator->setAnimation(AnimationState::SWEEP);
+            else if (back)          characterAnimator->setAnimation(AnimationState::BACK_KICK);
+            else if (up)            characterAnimator->setAnimation(AnimationState::SHORT_JUMP_KICK);
+            else                    characterAnimator->setAnimation(AnimationState::KICK);
         }
     }
 }

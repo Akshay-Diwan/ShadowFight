@@ -15,10 +15,25 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
 glViewport(0, 0, width, height);
 }
-void defaultDamageMap(Player& player){
+void defaultDamageMap(Player& player) {
+    // Punches
     player.damageMap[AnimationState::PUNCH] = 10;
-    player.damageMap[AnimationState::KICK] = 15;
+    player.damageMap[AnimationState::LOW_PUNCH] = 10;
+    // player.damageMap[AnimationState::DOUBLE_PUNCH] = 14;
     player.damageMap[AnimationState::HEAVY_PUNCH] = 20;
+    player.damageMap[AnimationState::SPIN_PUNCH] = 22;
+    player.damageMap[AnimationState::UPPER_CUT] = 24;
+
+    // Kicks
+    player.damageMap[AnimationState::SWEEP] = 11;
+    player.damageMap[AnimationState::DODGE_KICK] = 13;
+    player.damageMap[AnimationState::KICK] = 15;
+    player.damageMap[AnimationState::FRONT_KICK] = 15;
+    player.damageMap[AnimationState::SHORT_JUMP_KICK] = 17;
+    player.damageMap[AnimationState::REVERSE_DODGE_KICK] = 18;
+    player.damageMap[AnimationState::BACK_KICK] = 21;
+    player.damageMap[AnimationState::FRONT_JUMP_KICK] = 22;
+    player.damageMap[AnimationState::AXE_JUMP_KICK] = 25;
 }
 int main()
 {

@@ -35,6 +35,12 @@ const AnimationConfig animationConfigs[] = {
     { AnimationState::SWEEP,            "kicks/sweep.bin" },
     { AnimationState::SHORT_JUMP_KICK,  "kicks/short_jump_kick.bin" },
     {AnimationState::BACK_KICK,         "kicks/back_kick.bin"},
+    {AnimationState::FRONT_JUMP_KICK,   "kicks/front_jump_kick.bin"},
+    {AnimationState::AXE_JUMP_KICK,     "kicks/air_axe_kick.bin"},
+    {AnimationState::REVERSE_DODGE_KICK,"kicks/dodge_reverse_kick.bin"},
+    {AnimationState::DODGE_KICK,        "kicks/dodge_kick.bin"},
+
+
 
     // Movement / acrobatics
     { AnimationState::MOVE_FRONT,  "move_front.bin" },
@@ -49,15 +55,30 @@ const AnimationConfig animationConfigs[] = {
     // Defense
     { AnimationState::HIGH_BLOCK,  "block/high_block.bin" },
     { AnimationState::MIDDLE_BLOCK, "block/middle_block.bin"},
+    { AnimationState::SWEEP_BLOCK, "block/sweep_block.bin"},
+    { AnimationState::OVERHEAD_BLOCK, "block/overhead_block.bin"},
+    { AnimationState::LOW_BLOCK, "block/low_block_heavy.bin"},
+
     // { AnimationState::}
 
     // Hit
     { AnimationState::HIGH_HIT,  "hit/high_hit.bin" },
     { AnimationState::MIDDLE_HIT, "hit/middle_hit.bin"},
     { AnimationState::HIGH_HIT_SHORT, "hit/high_hit_short.bin"},
+    { AnimationState::SWEEP_HIT, "hit/sweep_hit.bin"},
+    { AnimationState::OVERHEAD_HIT, "hit/overhead_hit.bin"},
+    { AnimationState::LOW_HIT, "hit/low_hit.bin"},
+    { AnimationState::SPIN_HIT, "hit/spinning_hit.bin"},
+
+
+
 
     { AnimationState::HIGH_HIT_FALL,  "hit/high_hit_fall.bin" },
     { AnimationState::MIDDLE_HIT_FALL, "hit/middle_hit_fall.bin"},
+    { AnimationState::SWEEP_HIT_FALL, "hit/sweep_hit_fall.bin"},
+    { AnimationState::OVERHEAD_HIT_FALL, "hit/overhead_hit_fall.bin"},
+    { AnimationState::SPIN_HIT_FALL, "hit/spinning_hit_fall.bin"},
+
 
     {AnimationState::LOSE, "lose_1.bin"}
     // { AnimationState::}

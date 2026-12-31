@@ -7,7 +7,7 @@ AnimationManager::AnimationManager()
     : animation(nullptr),
       currentFrame(0),
       frameTimer(0.0f),
-      frameDuration(1.0f / 60.0f),
+      frameDuration(1.0f / 30.0f),
       playing(false)
 {
 }
